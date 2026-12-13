@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ethan's Monday Practice Set</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e9eff9;
+        --card: #ffffff;
+        --card-2: #f4f7fd;
+        --ink: #17233c;
+        --muted: #4f5f7c;
+        --line: #d3dcee;
+        --navy: #1b2c52;
+        --navy-ink: #ffffff;
+        --navy-soft: #c6d4f2;
+        --good: #137a4a;
+        --good-bg: #e0f4e8;
+        --good-line: #57b183;
+        --bad: #b3261e;
+        --bad-bg: #fde8e6;
+        --bad-line: #e07870;
+        --shadow: 0 10px 28px rgba(23, 35, 60, .09);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1728;
+          --card: #18233a;
+          --card-2: #1e2b47;
+          --ink: #f1f5ff;
+          --muted: #aebdd8;
+          --line: #31415f;
+          --navy: #22355f;
+          --navy-ink: #ffffff;
+          --navy-soft: #b9c9ec;
+          --good: #7fe0ac;
+          --good-bg: #143325;
+          --good-line: #2f7d55;
+          --bad: #ffb0a9;
+          --bad-bg: #3c1d1d;
+          --bad-line: #8a403b;
+          --shadow: 0 10px 28px rgba(0, 0, 0, .28);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 960px; margin: 0 auto; padding: 18px 16px 56px; }
+      h1, h2, h3 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; line-height: 1.12; margin: 0; letter-spacing: .1px; }
+      p { margin: 0; }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--navy);
+        color: var(--navy-ink);
+        border-radius: 26px;
+        padding: 30px 28px 26px;
+        background-image: radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.5px);
+        background-size: 22px 22px;
+      }
+      .hero .when {
+        display: inline-block;
+        font-weight: 900; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+        background: rgba(255,255,255,.14);
+        border: 1px solid rgba(255,255,255,.3);
+        padding: 5px 12px; border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(32px, 6vw, 50px); font-weight: 700; max-width: 18ch; }
+      .hero .lede { margin-top: 12px; color: var(--navy-soft); font-size: 18px; font-weight: 600; max-width: 56ch; }
+      .hero .lede strong { color: #fff; }
+
+      .round-toggle { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); padding:6px; border-radius:999px; width:max-content; max-width:100%; }
+      .round-toggle button { min-height:52px; padding:10px 22px; border-radius:999px; border:none; background:transparent; color:#fff; font-family:"Fredoka",sans-serif; font-weight:600; font-size:18px; }
+      .round-toggle button small { font-family:"Nunito",sans-serif; font-weight:800; font-size:13px; opacity:.85; margin-left:4px; }
+      .round-toggle button[aria-pressed="true"] { background:#fff; color:#1b2c52; }
+      .round-note { margin-top:10px; color:var(--navy-soft); font-weight:700; font-size:15px; }
+      @media (max-width:700px){ .round-toggle{width:100%} .round-toggle button{flex:1 1 0; padding:10px 10px} }
+      .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+      .tile {
+        display: flex; flex-direction: column; gap: 2px;
+        text-decoration: none; color: var(--ink);
+        background: var(--card); border-radius: 18px; padding: 16px 18px;
+        border: 2px solid transparent;
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .tile:hover { border-color: var(--accent); }
+      .tile .glyph {
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 26px;
+        color: var(--accent-ink); background: var(--accent-soft);
+        min-width: 52px; width: max-content; padding: 0 9px; height: 52px; border-radius: 14px;
+        display: grid; place-items: center; margin-bottom: 8px;
+        white-space: nowrap;
+      }
+      .tile .t-name { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 20px; }
+      .tile .t-meta { color: var(--muted); font-size: 14.5px; font-weight: 700; }
+      .tile .t-score { margin-top: 6px; font-weight: 900; font-size: 15px; color: var(--accent-ink); }
+
+      /* Section colour identities */
+      .c-poetry { --accent: #6d4ac8; --accent-ink: #5533a8; --accent-soft: #ece4ff; }
+      .c-morph  { --accent: #0a8a74; --accent-ink: #06685a; --accent-soft: #d9f2ea; }
+      .c-math   { --accent: #d6532b; --accent-ink: #b03e18; --accent-soft: #ffe6da; }
+      @media (prefers-color-scheme: dark) {
+        .c-poetry { --accent: #a98bf0; --accent-ink: #cbb6ff; --accent-soft: #2c2350; }
+        .c-morph  { --accent: #3ec9ac; --accent-ink: #7fe3cc; --accent-soft: #123a33; }
+        .c-math   { --accent: #ff8a5f; --accent-ink: #ffb294; --accent-soft: #42241a; }
+      }
+
+      .how {
+        display: flex; flex-wrap: wrap; gap: 8px 22px;
+        margin: 16px 4px 0; color: var(--muted); font-weight: 700; font-size: 15.5px;
+      }
+      .how span::before { content: "✓ "; color: var(--good); font-weight: 900; }
+
+      /* ---------- Sticky score bar ---------- */
+      .scorebar {
+        position: sticky; top: 10px; z-index: 20;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 999px; padding: 10px 18px;
+        margin: 18px 0 8px; box-shadow: var(--shadow);
+      }
+      .scorebar .sb-label { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 17px; white-space: nowrap; }
+      .scorebar .sb-score { font-weight: 900; font-size: 19px; white-space: nowrap; }
+      .scorebar .sb-score .of { color: var(--muted); font-size: 15px; }
+      .track { flex: 1 1 120px; height: 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); overflow: hidden; }
+      .track .fill { height: 100%; width: 0%; background: var(--good); border-radius: 999px; transition: width .3s ease; }
+      .scorebar .sb-done { color: var(--muted); font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 44px; scroll-margin-top: 84px; }
+      .sec-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head .glyph {
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px;
+        color: var(--accent-ink); background: var(--accent-soft);
+        min-width: 60px; width: max-content; padding: 0 10px; height: 60px; border-radius: 17px; flex: none;
+        display: grid; place-items: center; white-space: nowrap;
+      }
+      .sec-head .sec-titles { flex: 1 1 220px; min-width: 0; }
+      .sec-head h2 { font-size: clamp(28px, 5vw, 38px); font-weight: 700; }
+      .sec-head .sec-sub { color: var(--muted); font-weight: 700; margin-top: 2px; }
+      .sec-score {
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 18px;
+        background: var(--card); border: 2px solid var(--accent);
+        color: var(--accent-ink); border-radius: 999px; padding: 7px 16px; white-space: nowrap;
+      }
+
+      /* Quick review */
+      details.review {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); margin: 16px 0 22px; box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      details.review summary {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 16px 20px; cursor: pointer; list-style: none;
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 19px;
+        background: var(--accent-soft); color: var(--accent-ink);
+      }
+      details.review summary::-webkit-details-marker { display: none; }
+      details.review summary .hint { margin-left: auto; font-family: "Nunito", sans-serif; font-size: 13.5px; font-weight: 800; opacity: .85; }
+      details.review summary .chev { transition: transform .2s ease; font-size: 15px; }
+      details.review[open] summary .chev { transform: rotate(180deg); }
+      .review-body { padding: 18px 20px 20px; }
+      .review-body .tip {
+        margin-top: 16px; background: var(--card-2); border: 1px dashed var(--accent);
+        border-radius: 14px; padding: 12px 16px; font-weight: 700;
+      }
+      .review-body .tip strong { color: var(--accent-ink); }
+
+      .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; margin: 0; padding: 0; list-style: none; }
+      .terms li { font-size: 16px; }
+      .terms b { color: var(--accent-ink); font-weight: 900; }
+
+      .word-parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .word-parts h3 { font-size: 17px; font-weight: 600; color: var(--accent-ink); margin-bottom: 8px; }
+      .word-parts h3 small { display: block; font-family: "Nunito", sans-serif; font-size: 13px; font-weight: 800; color: var(--muted); }
+      .word-parts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; }
+      .word-parts b { font-weight: 900; }
+
+      .math-review { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .math-review h3 { font-size: 17px; font-weight: 600; color: var(--accent-ink); margin-bottom: 10px; }
+      .rule-rows { display: grid; gap: 7px; font-size: 16px; font-weight: 700; }
+      .rule-rows .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .chip {
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15.5px;
+        background: var(--accent-soft); color: var(--accent-ink);
+        border-radius: 9px; padding: 2px 10px; white-space: nowrap;
+      }
+      .chart { width: 100%; border-collapse: collapse; font-size: 16.5px; font-weight: 700; }
+      .chart td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+      .chart tr:last-child td { border-bottom: none; }
+      .chart td:last-child { text-align: right; font-weight: 900; }
+
+      .subhead {
+        display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+        margin: 28px 0 14px;
+      }
+      .subhead h3 { font-size: 24px; font-weight: 600; }
+      .subhead span { color: var(--muted); font-weight: 800; font-size: 14.5px; }
+
+      /* ---------- Questions ---------- */
+      .questions { display: grid; gap: 14px; }
+      .question {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px 20px 18px; box-shadow: var(--shadow);
+      }
+      .q-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .q-num {
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 14.5px;
+        color: var(--accent-ink); background: var(--accent-soft);
+        border-radius: 999px; padding: 3px 12px;
+      }
+      .q-status { margin-left: auto; font-weight: 900; font-size: 14.5px; }
+      .q-status.good { color: var(--good); }
+      .q-status.bad { color: var(--bad); }
+      blockquote.q-quote {
+        margin: 0 0 10px; padding: 14px 18px;
+        background: var(--card-2); border-radius: 14px;
+        font-size: 18.5px; font-weight: 700; white-space: pre-line;
+      }
+      .q-prompt { font-size: 18.5px; font-weight: 800; margin-bottom: 14px; }
+      .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .option {
+        display: flex; align-items: center; gap: 12px; text-align: left;
+        min-height: 58px; padding: 10px 14px;
+        background: var(--card); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 15px;
+        font-size: 16.5px; font-weight: 700; line-height: 1.35;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .option:not(:disabled):hover { border-color: var(--accent); background: var(--card-2); }
+      .option .letter {
+        flex: none; width: 32px; height: 32px; border-radius: 10px;
+        display: grid; place-items: center;
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15px;
+        background: var(--card-2); border: 1px solid var(--line); color: var(--muted);
+      }
+      .option .mark { margin-left: auto; flex: none; font-weight: 900; font-size: 19px; }
+      .option:disabled { cursor: default; }
+      .option.dim { opacity: .5; }
+      .option.is-correct { border-color: var(--good-line); background: var(--good-bg); }
+      .option.is-correct .letter { background: var(--good); border-color: var(--good); color: #fff; }
+      .option.is-correct .mark { color: var(--good); }
+      .option.is-wrong { border-color: var(--bad-line); background: var(--bad-bg); }
+      .option.is-wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .option.is-wrong .mark { color: var(--bad); }
+      @media (prefers-color-scheme: dark) {
+        .option.is-correct .letter { color: #0c2417; }
+        .option.is-wrong .letter { color: #2c100e; }
+      }
+      .feedback {
+        margin-top: 14px; border-radius: 14px; padding: 13px 16px;
+        font-size: 16px; font-weight: 700;
+      }
+      .feedback.good { background: var(--good-bg); }
+      .feedback.bad { background: var(--bad-bg); }
+      .feedback .verdict { font-weight: 900; }
+      .feedback.good .verdict { color: var(--good); }
+      .feedback.bad .verdict { color: var(--bad); }
+
+      .sec-foot {
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+        margin-top: 18px; padding: 4px 2px;
+      }
+      .sec-foot .detail { font-weight: 800; color: var(--muted); flex: 1 1 200px; }
+      .btn {
+        min-height: 50px; padding: 10px 22px; border-radius: 999px;
+        font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 17px;
+        border: 2px solid var(--accent, var(--navy));
+        background: transparent; color: var(--accent-ink, var(--ink));
+      }
+      .btn:hover { background: var(--accent-soft, var(--card-2)); }
+
+      /* ---------- Finish ---------- */
+      .finish {
+        margin-top: 52px; background: var(--navy); color: var(--navy-ink);
+        border-radius: 26px; padding: 32px 28px;
+        background-image: radial-gradient(rgba(255,255,255,.14) 1.4px, transparent 1.5px);
+        background-size: 22px 22px;
+      }
+      .finish h2 { font-size: clamp(28px, 5vw, 38px); font-weight: 700; }
+      .finish .msg { margin-top: 10px; color: var(--navy-soft); font-size: 18px; font-weight: 600; max-width: 58ch; }
+      .finish .big {
+        font-family: "Fredoka", sans-serif; font-weight: 700;
+        font-size: clamp(52px, 10vw, 76px); line-height: 1; margin-top: 18px;
+      }
+      .finish .big .of { font-size: .45em; color: var(--navy-soft); font-weight: 600; }
+      .breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+      .breakdown .b {
+        background: var(--card); color: var(--ink); border-radius: 16px; padding: 14px 18px;
+      }
+      .breakdown .b-name { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 17px; color: var(--accent-ink); }
+      .breakdown .b-score { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; margin-top: 2px; }
+      .breakdown .b-score .of { font-size: 16px; color: var(--muted); font-weight: 600; }
+      .finish .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+      .btn-solid {
+        min-height: 56px; padding: 12px 30px; border-radius: 999px; border: none;
+        background: #ffffff; color: #1b2c52;
+        font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 19px;
+      }
+      .btn-solid:hover { background: #dbe5fa; }
+      .finish .note { margin-top: 16px; color: var(--navy-soft); font-weight: 700; font-size: 15px; }
+
+      footer { margin-top: 26px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+
+      @media (max-width: 700px) {
+        main { padding: 12px 12px 48px; }
+        .hero { padding: 24px 20px 20px; border-radius: 22px; }
+        .tiles { grid-template-columns: 1fr; gap: 10px; }
+        .tile { flex-direction: row; align-items: center; gap: 14px; padding: 12px 16px; }
+        .tile .glyph { margin-bottom: 0; flex: none; }
+        .tile .t-score { margin: 0 0 0 auto; white-space: nowrap; }
+        .terms, .word-parts, .math-review, .options { grid-template-columns: 1fr; }
+        .word-parts { gap: 16px; }
+        .question { padding: 18px 16px 16px; }
+        .finish { padding: 26px 20px; border-radius: 22px; }
+        .breakdown { grid-template-columns: 1fr; }
+        .breakdown .b { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .scorebar { gap: 8px; padding: 9px 14px; border-radius: 999px; flex-wrap: nowrap; }
+        .scorebar .track { flex: 1 1 36px; min-width: 36px; }
+        .scorebar .sb-label { font-size: 15.5px; }
+        .scorebar .sb-score { font-size: 17px; }
+        .scorebar .sb-done { font-size: 13px; }
+        section { scroll-margin-top: 96px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <span class="when">Tests on Monday, Dec 14</span>
+        <h1>Three tests, one quick warm-up</h1>
+        <p class="lede">Hey Ethan — <strong>32 practice questions</strong> for poetry, morphology, and math. Read the quick review, tap an answer, and you'll see right away how you did and why.</p>
+        <div class="round-toggle" role="group" aria-label="Choose a practice round">
+          <button type="button" data-round="1" aria-pressed="false">Round 1</button>
+          <button type="button" data-round="2" aria-pressed="true">Round 2 <small>new questions</small></button>
+        </div>
+        <p class="round-note" id="round-note">You're on Round 2 — all new questions. Each round keeps its own score.</p>
+        <nav class="tiles" aria-label="Practice sections">
+          <a class="tile c-poetry" href="#poetry">
+            <span class="glyph" aria-hidden="true">&ldquo;&rdquo;</span>
+            <span>
+              <span class="t-name">Poetry</span><br />
+              <span class="t-meta">Figurative language &amp; more</span>
+            </span>
+            <span class="t-score" data-tile-score="poetry">0 / 10</span>
+          </a>
+          <a class="tile c-morph" href="#morphology">
+            <span class="glyph" aria-hidden="true">pre-</span>
+            <span>
+              <span class="t-name">Morphology</span><br />
+              <span class="t-meta">Prefixes, roots &amp; suffixes</span>
+            </span>
+            <span class="t-score" data-tile-score="morphology">0 / 10</span>
+          </a>
+          <a class="tile c-math" href="#math">
+            <span class="glyph" aria-hidden="true">&times;10</span>
+            <span>
+              <span class="t-name">Math</span><br />
+              <span class="t-meta">Powers of 10 &amp; metric</span>
+            </span>
+            <span class="t-score" data-tile-score="math">0 / 12</span>
+          </a>
+        </nav>
+      </header>
+
+      <p class="how">
+        <span>Your first tap counts</span>
+        <span>Every question explains the answer</span>
+        <span>You can redo any section</span>
+      </p>
+
+      <div class="scorebar" aria-label="Your score so far">
+        <span class="sb-label" id="sb-label">Round 2</span>
+        <span class="sb-score"><span id="sb-correct">0</span> <span class="of">/ 32</span></span>
+        <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="sb-track">
+          <div class="fill" id="sb-fill"></div>
+        </div>
+        <span class="sb-done" id="sb-done">0 of 32 answered</span>
+      </div>
+
+      <!-- ============ POETRY ============ -->
+      <section id="poetry" class="c-poetry" aria-labelledby="poetry-h">
+        <div class="sec-head">
+          <span class="glyph" aria-hidden="true">&ldquo;&rdquo;</span>
+          <div class="sec-titles">
+            <h2 id="poetry-h">Poetry</h2>
+            <p class="sec-sub">Poetry Unit Test &middot; 10 questions</p>
+          </div>
+          <span class="sec-score" data-sec-score="poetry">0 / 10</span>
+        </div>
+
+        <details class="review" open>
+          <summary>Quick review: poetry words to know <span class="hint">tap to hide when you're ready</span> <span class="chev" aria-hidden="true">&#9662;</span></summary>
+          <div class="review-body">
+            <ul class="terms">
+              <li><b>Simile</b> — compares using <i>like</i> or <i>as</i> ("as bright as the sun")</li>
+              <li><b>Metaphor</b> — compares directly, no <i>like</i> or <i>as</i> ("the classroom was a zoo")</li>
+              <li><b>Personification</b> — gives human actions or feelings to something that isn't human</li>
+              <li><b>Hyperbole</b> — a huge exaggeration ("a million times!")</li>
+              <li><b>Alliteration</b> — the same beginning sound repeats ("Peter Piper picked")</li>
+              <li><b>Onomatopoeia</b> — a word that sounds like its sound (buzz, crash, splash)</li>
+              <li><b>Stanza</b> — a group of lines in a poem</li>
+              <li><b>Rhyme scheme</b> — letters show the rhyme pattern; same letter = lines that rhyme</li>
+              <li><b>Speaker</b> — the voice speaking in the poem (not always the poet!)</li>
+              <li><b>Theme</b> — the big message or lesson of the poem</li>
+              <li><b>Free verse</b> — a poem with no rhyme and no regular rhythm</li>
+              <li><b>Imagery</b> — words that help you see, hear, smell, taste, or feel something</li>
+            </ul>
+            <p class="tip"><strong>Test tip:</strong> see <i>like</i> or <i>as</i> in a comparison? It's a simile. No <i>like</i> or <i>as</i>? It's a metaphor.</p>
+          </div>
+        </details>
+
+        <div class="questions" id="q-poetry"></div>
+
+        <div class="sec-foot">
+          <p class="detail" data-sec-detail="poetry">Poetry: not started yet.</p>
+          <button type="button" class="btn" data-redo="poetry">Redo poetry</button>
+        </div>
+      </section>
+
+      <!-- ============ MORPHOLOGY ============ -->
+      <section id="morphology" class="c-morph" aria-labelledby="morphology-h">
+        <div class="sec-head">
+          <span class="glyph" aria-hidden="true">pre-</span>
+          <div class="sec-titles">
+            <h2 id="morphology-h">Morphology</h2>
+            <p class="sec-sub">Morphology Quiz &middot; 10 questions</p>
+          </div>
+          <span class="sec-score" data-sec-score="morphology">0 / 10</span>
+        </div>
+
+        <details class="review" open>
+          <summary>Quick review: word parts <span class="hint">tap to hide when you're ready</span> <span class="chev" aria-hidden="true">&#9662;</span></summary>
+          <div class="review-body">
+            <div class="word-parts">
+              <div>
+                <h3>Prefixes <small>go at the front</small></h3>
+                <ul>
+                  <li><b>pre-</b> = before</li>
+                  <li><b>re-</b> = again</li>
+                  <li><b>un-</b> = not</li>
+                  <li><b>dis-</b> = not / the opposite</li>
+                  <li><b>trans-</b> = across</li>
+                  <li><b>mis-</b> = wrongly</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Roots <small>the heart of the word</small></h3>
+                <ul>
+                  <li><b>port</b> = carry</li>
+                  <li><b>spect</b> = look or see</li>
+                  <li><b>struct</b> = build</li>
+                  <li><b>dict</b> = say</li>
+                  <li><b>bio</b> = life</li>
+                  <li><b>graph</b> = write</li>
+                  <li><b>geo</b> = earth</li>
+                  <li><b>tele</b> = far &middot; <b>phone</b> = sound</li>
+                  <li><b>scrib / script</b> = write</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Suffixes <small>go at the end</small></h3>
+                <ul>
+                  <li><b>-less</b> = without</li>
+                  <li><b>-ness</b> = a quality or state (makes a noun)</li>
+                  <li><b>-or</b> = a person who</li>
+                  <li><b>-er</b> = a person who</li>
+                  <li><b>-ful</b> = full of</li>
+                </ul>
+              </div>
+            </div>
+            <p class="tip"><strong>Test tip:</strong> stuck on a big word? Break it into parts — prefix + root + suffix — and add the meanings together. <i>Pre</i> (before) + <i>dict</i> (say) = say it before it happens.</p>
+          </div>
+        </details>
+
+        <div class="questions" id="q-morphology"></div>
+
+        <div class="sec-foot">
+          <p class="detail" data-sec-detail="morphology">Morphology: not started yet.</p>
+          <button type="button" class="btn" data-redo="morphology">Redo morphology</button>
+        </div>
+      </section>
+
+      <!-- ============ MATH ============ -->
+      <section id="math" class="c-math" aria-labelledby="math-h">
+        <div class="sec-head">
+          <span class="glyph" aria-hidden="true">&times;10</span>
+          <div class="sec-titles">
+            <h2 id="math-h">Math</h2>
+            <p class="sec-sub">Powers of 10 &amp; Metric Conversions &middot; 12 questions</p>
+          </div>
+          <span class="sec-score" data-sec-score="math">0 / 12</span>
+        </div>
+
+        <details class="review" open>
+          <summary>Quick review: the decimal-point rule &amp; metric chart <span class="hint">tap to hide when you're ready</span> <span class="chev" aria-hidden="true">&#9662;</span></summary>
+          <div class="review-body">
+            <div class="math-review">
+              <div>
+                <h3>Moving the decimal point</h3>
+                <div class="rule-rows">
+                  <div class="row"><span class="chip">&times; 10</span> move right 1 place</div>
+                  <div class="row"><span class="chip">&times; 100</span> move right 2 places</div>
+                  <div class="row"><span class="chip">&times; 1,000</span> move right 3 places</div>
+                  <div class="row"><span class="chip">&divide; 10</span> move left 1 place</div>
+                  <div class="row"><span class="chip">&divide; 100</span> move left 2 places</div>
+                  <div class="row"><span class="chip">10&sup2; = 100</span> <span class="chip">10&sup3; = 1,000</span> <span class="chip">10&#8308; = 10,000</span></div>
+                </div>
+              </div>
+              <div>
+                <h3>Metric chart</h3>
+                <table class="chart">
+                  <tr><td>1 kilometer (km)</td><td>= 1,000 m</td></tr>
+                  <tr><td>1 meter (m)</td><td>= 100 cm</td></tr>
+                  <tr><td>1 kilogram (kg)</td><td>= 1,000 g</td></tr>
+                  <tr><td>1 liter (L)</td><td>= 1,000 mL</td></tr>
+                </table>
+              </div>
+            </div>
+            <p class="tip"><strong>Test tip:</strong> bigger unit &rarr; smaller unit, <strong>multiply</strong> (you need more of them). Smaller unit &rarr; bigger unit, <strong>divide</strong>. The little exponent in 10&sup3; tells you how many zeros — and how many places the decimal point moves.</p>
+          </div>
+        </details>
+
+        <div class="subhead">
+          <h3>Powers of 10</h3>
+          <span>Questions 1–6</span>
+        </div>
+        <div class="questions" id="q-powers"></div>
+
+        <div class="subhead">
+          <h3>Metric conversions</h3>
+          <span>Questions 7–12</span>
+        </div>
+        <div class="questions" id="q-metric"></div>
+
+        <div class="sec-foot">
+          <p class="detail" data-sec-detail="math">Math: not started yet.</p>
+          <button type="button" class="btn" data-redo="math">Redo math</button>
+        </div>
+      </section>
+
+      <!-- ============ FINISH ============ -->
+      <div class="finish" id="finish">
+        <h2 id="finish-h">Your finish line</h2>
+        <p class="msg" id="finish-msg">Answer all 32 questions and your final score will land here. Take your time — reading the explanations is where the learning happens.</p>
+        <div class="big"><span id="finish-score">0</span><span class="of"> / 32</span></div>
+        <div class="breakdown">
+          <div class="b c-poetry">
+            <div class="b-name">Poetry</div>
+            <div class="b-score"><span data-final="poetry">0</span><span class="of"> / 10</span></div>
+          </div>
+          <div class="b c-morph">
+            <div class="b-name">Morphology</div>
+            <div class="b-score"><span data-final="morphology">0</span><span class="of"> / 10</span></div>
+          </div>
+          <div class="b c-math">
+            <div class="b-name">Math</div>
+            <div class="b-score"><span data-final="math">0</span><span class="of"> / 12</span></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-solid" id="try-again">Try again</button>
+        </div>
+        <p class="note">Missed a few? Perfect — now you know exactly what to look at one more time before Monday.</p>
+      </div>
+
+      <footer>Practice for Monday, Dec 14 &middot; Poetry Unit Test, Morphology Quiz, and Math</footer>
+    </main>
+
+    <script>
+      var LETTERS = ["A", "B", "C", "D"];
+
+      var ROUND1 = [
+        {
+          id: "poetry", section: "poetry", container: "q-poetry", start: 1,
+          questions: [
+            { quote: "“The classroom was a zoo during indoor recess.”", prompt: "This is a…",
+              options: ["simile", "metaphor", "personification", "hyperbole"], answer: 1,
+              why: "It compares the classroom to a zoo without using “like” or “as.”" },
+            { quote: "“Her smile was as bright as the sun.”", prompt: "This is a…",
+              options: ["metaphor", "alliteration", "simile", "onomatopoeia"], answer: 2,
+              why: "It uses “as” to compare her smile to the sun — that makes it a simile." },
+            { quote: "“The wind whispered through the trees.”", prompt: "This is…",
+              options: ["personification", "simile", "rhyme", "hyperbole"], answer: 0,
+              why: "The wind is given a human action — whispering." },
+            { quote: "“I’ve told you a million times to clean your room!”", prompt: "This is…",
+              options: ["metaphor", "hyperbole", "alliteration", "stanza"], answer: 1,
+              why: "“A million times” is a huge exaggeration, and that’s hyperbole." },
+            { quote: "“Peter Piper picked a peck of pickled peppers.”", prompt: "This shows…",
+              options: ["onomatopoeia", "personification", "alliteration", "metaphor"], answer: 2,
+              why: "The same beginning sound — P — repeats over and over." },
+            { prompt: "A group of lines in a poem is called a…",
+              options: ["verse", "stanza", "chapter", "paragraph"], answer: 1,
+              why: "A stanza is a group of lines — a poem’s version of a paragraph." },
+            { prompt: "In a poem with rhyme scheme ABAB, which lines rhyme with each other?",
+              options: ["lines 1 and 2", "lines 1 and 3, and lines 2 and 4", "all four lines", "lines 3 and 4 only"], answer: 1,
+              why: "Same letter, same rhyme: the two A lines (1 and 3) rhyme, and the two B lines (2 and 4) rhyme." },
+            { quote: "“Buzz! Crash! Splash!”", prompt: "These words are examples of…",
+              options: ["simile", "hyperbole", "onomatopoeia", "alliteration"], answer: 2,
+              why: "They sound like what they mean — that’s onomatopoeia." },
+            { prompt: "The voice that “speaks” in a poem is called the…",
+              options: ["author", "speaker", "narrator of the story", "main character"], answer: 1,
+              why: "The speaker is the voice in the poem — and the speaker isn’t always the poet." },
+            { quote: "A tiny seed slept in the ground,\nthrough winter cold and snow.\nIn spring it stretched toward the sun,\nand learned how to grow.",
+              prompt: "What is the theme of this poem?",
+              options: ["Winter is cold", "Good things take time to grow", "Seeds need snow", "The sun is hot"], answer: 1,
+              why: "The seed waits all winter before it grows — the big message is that good things take time." }
+          ]
+        },
+        {
+          id: "morphology", section: "morphology", container: "q-morphology", start: 1,
+          questions: [
+            { prompt: "The prefix “pre-” means…",
+              options: ["again", "before", "not", "under"], answer: 1,
+              why: "Pre- means before — a preview is a look before, and preheat means heat before cooking." },
+            { prompt: "In “unbelievable,” the prefix “un-” means…",
+              options: ["very", "again", "not", "before"], answer: 2,
+              why: "Un- means not — unbelievable means not believable." },
+            { prompt: "The root “port” means carry. Which word means “to carry across”?",
+              options: ["import", "transport", "portable", "report"], answer: 1,
+              why: "Trans- means across and port means carry, so transport is to carry across." },
+            { prompt: "The suffix “-less” means…",
+              options: ["full of", "without", "more", "person who"], answer: 1,
+              why: "-less means without — fearless means without fear." },
+            { prompt: "“Reconstruct” means…",
+              options: ["to build again", "to not build", "to build under", "built before"], answer: 0,
+              why: "Re- means again and struct means build, so reconstruct is to build again." },
+            { prompt: "The root “spect” means look or see. A “spectator” is someone who…",
+              options: ["runs", "watches", "speaks", "writes"], answer: 1,
+              why: "Spect means look, so a spectator is a person who watches." },
+            { prompt: "“Biography” — “bio” means life and “graph” means write, so a biography is…",
+              options: ["a science book", "the written story of a person’s life", "a drawing of a plant", "a life jacket"], answer: 1,
+              why: "Bio (life) + graph (write) = the written story of a person’s life." },
+            { prompt: "Adding “-ness” to “kind” makes “kindness.” The suffix “-ness” turns a word into…",
+              options: ["a verb", "a noun naming a quality or state", "the opposite", "a plural"], answer: 1,
+              why: "-ness makes a noun that names a quality — kindness is the quality of being kind." },
+            { prompt: "The prefix “dis-” in “disagree” means…",
+              options: ["again", "before", "not / the opposite", "together"], answer: 2,
+              why: "Dis- means not or the opposite — disagree is the opposite of agree." },
+            { prompt: "The root “dict” means say. “Predict” means…",
+              options: ["to say before it happens", "to say loudly", "to not say", "to say again"], answer: 0,
+              why: "Pre- means before and dict means say, so predict is to say it before it happens." }
+          ]
+        },
+        {
+          id: "powers", section: "math", container: "q-powers", start: 1,
+          questions: [
+            { prompt: "3.4 × 10 =",
+              options: ["0.34", "34", "340", "3.40"], answer: 1,
+              why: "Multiplying by 10 moves the decimal point 1 place right: 3.4 → 34." },
+            { prompt: "3.4 × 100 =",
+              options: ["34", "3,400", "340", "0.034"], answer: 2,
+              why: "Multiplying by 100 moves the decimal point 2 places right: 3.4 → 340." },
+            { prompt: "56 ÷ 10 =",
+              options: ["5.6", "560", "0.56", "56.0"], answer: 0,
+              why: "Dividing by 10 moves the decimal point 1 place left: 56 → 5.6." },
+            { prompt: "7.25 × 1,000 =",
+              options: ["72.5", "725", "7,250", "0.00725"], answer: 2,
+              why: "Multiplying by 1,000 moves the decimal point 3 places right: 7.25 → 7,250." },
+            { prompt: "10³ (10 to the power of 3) equals…",
+              options: ["30", "100", "1,000", "10,000"], answer: 2,
+              why: "10³ means 10 × 10 × 10 = 1,000 — the little 3 tells you there are 3 zeros." },
+            { prompt: "4.6 × 10² =",
+              options: ["46", "460", "4,600", "0.046"], answer: 1,
+              why: "10² is 100, so move the decimal point 2 places right: 4.6 → 460." }
+          ]
+        },
+        {
+          id: "metric", section: "math", container: "q-metric", start: 7,
+          questions: [
+            { prompt: "3 km = ___ m",
+              options: ["300", "3,000", "30", "30,000"], answer: 1,
+              why: "1 km = 1,000 m. Bigger unit to smaller, so multiply: 3 × 1,000 = 3,000 m." },
+            { prompt: "250 cm = ___ m",
+              options: ["25", "2.5", "0.25", "2,500"], answer: 1,
+              why: "1 m = 100 cm. Smaller unit to bigger, so divide: 250 ÷ 100 = 2.5 m." },
+            { prompt: "5 kg = ___ g",
+              options: ["500", "50", "5,000", "0.005"], answer: 2,
+              why: "1 kg = 1,000 g. Bigger unit to smaller, so multiply: 5 × 1,000 = 5,000 g." },
+            { prompt: "4,500 mL = ___ L",
+              options: ["45", "4.5", "450", "0.45"], answer: 1,
+              why: "1 L = 1,000 mL. Smaller unit to bigger, so divide: 4,500 ÷ 1,000 = 4.5 L." },
+            { prompt: "1.2 m = ___ cm",
+              options: ["12", "120", "1,200", "0.12"], answer: 1,
+              why: "1 m = 100 cm. Bigger unit to smaller, so multiply: 1.2 × 100 = 120 cm." },
+            { prompt: "800 g = ___ kg",
+              options: ["8", "80", "0.8", "800,000"], answer: 2,
+              why: "1 kg = 1,000 g. Smaller unit to bigger, so divide: 800 ÷ 1,000 = 0.8 kg." }
+          ]
+        }
+      ];
+
+      var ROUND2 = [
+        {
+          id: "poetry", section: "poetry", container: "q-poetry", start: 1,
+          questions: [
+            { quote: "“The stars danced in the night sky.”", prompt: "This is…",
+              options: ["simile", "personification", "hyperbole", "alliteration"], answer: 1,
+              why: "Stars are given a human action — dancing." },
+            { quote: "“He ran like the wind to catch the bus.”", prompt: "This is a…",
+              options: ["metaphor", "simile", "onomatopoeia", "stanza"], answer: 1,
+              why: "It compares his running to the wind using “like.”" },
+            { quote: "“Time is a thief that steals our days.”", prompt: "This is a…",
+              options: ["simile", "personification", "metaphor", "hyperbole"], answer: 2,
+              why: "Time is compared to a thief without “like” or “as.”" },
+            { quote: "“This backpack weighs a ton!”", prompt: "This is…",
+              options: ["hyperbole", "metaphor", "alliteration", "imagery"], answer: 0,
+              why: "It’s a huge exaggeration — no backpack weighs a ton." },
+            { quote: "“Silly snakes slither silently.”", prompt: "This shows…",
+              options: ["onomatopoeia", "alliteration", "simile", "rhyme scheme"], answer: 1,
+              why: "The “s” sound repeats at the start of the words." },
+            { prompt: "A poem that does not rhyme and has no regular rhythm is called…",
+              options: ["a stanza", "free verse", "a limerick", "a haiku"], answer: 1,
+              why: "Free verse is “free” from rhyme and a regular rhythm." },
+            { prompt: "A poem’s lines end with: day, play, night, light. The rhyme scheme is…",
+              options: ["ABAB", "AABB", "ABBA", "ABCD"], answer: 1,
+              why: "Day and play rhyme (AA), then night and light rhyme (BB)." },
+            { quote: "“The bacon sizzled and popped in the pan.”", prompt: "“Sizzled” and “popped” are examples of…",
+              options: ["metaphor", "personification", "onomatopoeia", "hyperbole"], answer: 2,
+              why: "The words sound like the noises they describe." },
+            { prompt: "Which line uses imagery for the sense of smell?",
+              options: ["The bell rang loudly.", "The kitchen smelled of cinnamon and warm bread.", "The blanket felt soft.", "The sky turned orange."], answer: 1,
+              why: "Cinnamon and warm bread are smells — that’s smell imagery." },
+            { quote: "Tom shared his umbrella in the rain,\nso his friend stayed dry and warm.\nTwo friends walking side by side\ncan weather any storm.",
+              prompt: "The theme is…",
+              options: ["Rain is wet", "Umbrellas are useful", "Kindness and friendship help us through hard times", "Walking is good exercise"], answer: 2,
+              why: "The big message is that kindness and friendship help us through hard times." }
+          ]
+        },
+        {
+          id: "morphology", section: "morphology", container: "q-morphology", start: 1,
+          questions: [
+            { prompt: "The prefix “re-” means…",
+              options: ["before", "again", "not", "under"], answer: 1,
+              why: "Re- means again — redo means do again, and replay means play again." },
+            { prompt: "In “unhappy,” the prefix “un-” means…",
+              options: ["very", "not", "again", "before"], answer: 1,
+              why: "Un- means not — unhappy means not happy." },
+            { prompt: "The root “struct” means build. “Construction” is…",
+              options: ["tearing down", "the act of building", "a drawing", "a tall building only"], answer: 1,
+              why: "Struct means build, so construction is the act of building." },
+            { prompt: "The suffix “-ful” means…",
+              options: ["without", "full of", "person who", "more"], answer: 1,
+              why: "-ful means full of — careful means full of care." },
+            { prompt: "“Preview” — “pre-” means before and “view” means see, so to preview is to…",
+              options: ["see again", "see before others / ahead of time", "not see", "see clearly"], answer: 1,
+              why: "Pre- (before) + view (see) = see ahead of time." },
+            { prompt: "The root “geo” means earth. “Geography” is the study of…",
+              options: ["the moon", "Earth’s land and places", "animals", "old rocks only"], answer: 1,
+              why: "Geo means earth, so geography is the study of Earth’s land and places." },
+            { prompt: "“Telephone” — “tele” means far and “phone” means sound, so a telephone carries…",
+              options: ["pictures", "sound from far away", "water", "electricity only"], answer: 1,
+              why: "Tele (far) + phone (sound) = sound from far away." },
+            { prompt: "In “teacher,” the suffix “-er” means…",
+              options: ["more", "person who", "without", "again"], answer: 1,
+              why: "-er means a person who — a teacher is a person who teaches." },
+            { prompt: "The prefix “mis-” in “misunderstand” means…",
+              options: ["again", "wrongly", "before", "together"], answer: 1,
+              why: "Mis- means wrongly — misunderstand means understand wrongly." },
+            { prompt: "The root “scrib/script” means write. A “manuscript” is…",
+              options: ["a printed book", "something written by hand", "a loud speech", "a signature"], answer: 1,
+              why: "Manu means hand and script means write, so a manuscript is something written by hand." }
+          ]
+        },
+        {
+          id: "powers", section: "math", container: "q-powers", start: 1,
+          questions: [
+            { prompt: "5.6 × 10 =", options: ["0.56", "56", "560", "5.60"], answer: 1,
+              why: "Multiplying by 10 moves the decimal point 1 place right: 5.6 → 56." },
+            { prompt: "0.42 × 100 =", options: ["4.2", "420", "42", "0.0042"], answer: 2,
+              why: "Multiplying by 100 moves the decimal point 2 places right: 0.42 → 42." },
+            { prompt: "830 ÷ 100 =", options: ["83", "8.3", "0.83", "83,000"], answer: 1,
+              why: "Dividing by 100 moves the decimal point 2 places left: 830 → 8.3." },
+            { prompt: "2.9 × 1,000 =", options: ["290", "29", "2,900", "29,000"], answer: 2,
+              why: "Multiplying by 1,000 moves the decimal point 3 places right: 2.9 → 2,900." },
+            { prompt: "10⁴ (10 to the power of 4) equals…", options: ["40", "400", "1,000", "10,000"], answer: 3,
+              why: "10⁴ means 10 × 10 × 10 × 10 = 10,000 — the little 4 means 4 zeros." },
+            { prompt: "7.05 × 10² =", options: ["70.5", "705", "7,050", "0.0705"], answer: 1,
+              why: "10² is 100, so move the decimal point 2 places right: 7.05 → 705." }
+          ]
+        },
+        {
+          id: "metric", section: "math", container: "q-metric", start: 7,
+          questions: [
+            { prompt: "7 km = ___ m", options: ["700", "7,000", "70", "0.007"], answer: 1,
+              why: "1 km = 1,000 m. Bigger unit to smaller, so multiply: 7 × 1,000 = 7,000 m." },
+            { prompt: "1,500 g = ___ kg", options: ["15", "1.5", "150", "0.15"], answer: 1,
+              why: "1 kg = 1,000 g. Smaller unit to bigger, so divide: 1,500 ÷ 1,000 = 1.5 kg." },
+            { prompt: "2.5 L = ___ mL", options: ["250", "25", "2,500", "0.0025"], answer: 2,
+              why: "1 L = 1,000 mL. Bigger unit to smaller, so multiply: 2.5 × 1,000 = 2,500 mL." },
+            { prompt: "90 cm = ___ m", options: ["9", "0.9", "900", "0.09"], answer: 1,
+              why: "1 m = 100 cm. Smaller unit to bigger, so divide: 90 ÷ 100 = 0.9 m." },
+            { prompt: "3.4 kg = ___ g", options: ["340", "34", "3,400", "0.0034"], answer: 2,
+              why: "1 kg = 1,000 g. Bigger unit to smaller, so multiply: 3.4 × 1,000 = 3,400 g." },
+            { prompt: "6,200 m = ___ km", options: ["62", "6.2", "620", "0.62"], answer: 1,
+              why: "1 km = 1,000 m. Smaller unit to bigger, so divide: 6,200 ÷ 1,000 = 6.2 km." }
+          ]
+        }
+      ];
+
+      var ROUNDS = { 1: ROUND1, 2: ROUND2 };
+      var currentRound = 2;
+      function groups() { return ROUNDS[currentRound]; }
+
+      var SECTIONS = {
+        poetry: { name: "Poetry", total: 10 },
+        morphology: { name: "Morphology", total: 10 },
+        math: { name: "Math", total: 12 }
+      };
+      var TOTAL = 32;
+      var answersByRound = { 1: {}, 2: {} };
+      var answers = answersByRound[currentRound]; // question key -> { section, correct, chosen }
+
+      var CHEERS = ["Nice work!", "You got it!", "Exactly right!", "Boom — correct!", "That’s the one!", "Sharp thinking!"];
+
+      function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function renderGroup(group) {
+        var box = document.getElementById(group.container);
+        box.innerHTML = "";
+        group.questions.forEach(function (q, i) {
+          var num = group.start + i;
+          var key = group.id + "-" + i;
+          var card = el("article", "question");
+          card.id = "question-" + key;
+
+          var top = el("div", "q-top");
+          top.appendChild(el("span", "q-num", "Question " + num));
+          var status = el("span", "q-status");
+          top.appendChild(status);
+          card.appendChild(top);
+
+          if (q.quote) card.appendChild(el("blockquote", "q-quote", q.quote));
+          card.appendChild(el("p", "q-prompt", q.prompt));
+
+          var opts = el("div", "options");
+          var feedback = el("div", "feedback");
+          feedback.hidden = true;
+          feedback.setAttribute("aria-live", "polite");
+
+          function showAnswer(oi) {
+            var correct = oi === q.answer;
+            Array.prototype.forEach.call(opts.children, function (b, bi) {
+              b.disabled = true;
+              if (bi === q.answer) {
+                b.classList.add("is-correct");
+                b.querySelector(".mark").textContent = "✓";
+              } else if (bi === oi) {
+                b.classList.add("is-wrong");
+                b.querySelector(".mark").textContent = "✕";
+              } else {
+                b.classList.add("dim");
+              }
+            });
+            status.textContent = correct ? "✓ Correct" : "✕ Not quite";
+            status.className = "q-status " + (correct ? "good" : "bad");
+            feedback.hidden = false;
+            feedback.className = "feedback " + (correct ? "good" : "bad");
+            feedback.innerHTML = "";
+            var verdict = correct
+              ? CHEERS[(num + group.id.length) % CHEERS.length] + " "
+              : "Not quite — the answer is " + LETTERS[q.answer] + ". ";
+            feedback.appendChild(el("span", "verdict", verdict));
+            feedback.appendChild(document.createTextNode(q.why));
+          }
+
+          q.options.forEach(function (text, oi) {
+            var btn = el("button", "option");
+            btn.type = "button";
+            btn.appendChild(el("span", "letter", LETTERS[oi]));
+            btn.appendChild(el("span", "option-text", text));
+            btn.appendChild(el("span", "mark", ""));
+            btn.addEventListener("click", function () {
+              if (answers[key]) return;
+              answers[key] = { section: group.section, correct: oi === q.answer, chosen: oi };
+              showAnswer(oi);
+              updateScores();
+            });
+            opts.appendChild(btn);
+          });
+          if (answers[key]) showAnswer(answers[key].chosen);
+
+          card.appendChild(opts);
+          card.appendChild(feedback);
+          box.appendChild(card);
+        });
+      }
+
+      function tally() {
+        var out = { poetry: { correct: 0, done: 0 }, morphology: { correct: 0, done: 0 }, math: { correct: 0, done: 0 }, correct: 0, done: 0 };
+        Object.keys(answers).forEach(function (key) {
+          var a = answers[key];
+          out[a.section].done += 1;
+          out.done += 1;
+          if (a.correct) { out[a.section].correct += 1; out.correct += 1; }
+        });
+        return out;
+      }
+
+      function updateScores() {
+        var t = tally();
+
+        Object.keys(SECTIONS).forEach(function (s) {
+          var total = SECTIONS[s].total;
+          var label = t[s].correct + " / " + total;
+          document.querySelector('[data-tile-score="' + s + '"]').textContent = label;
+          document.querySelector('[data-sec-score="' + s + '"]').textContent = label;
+          document.querySelector('[data-final="' + s + '"]').textContent = t[s].correct;
+
+          var detail = document.querySelector('[data-sec-detail="' + s + '"]');
+          if (t[s].done === 0) {
+            detail.textContent = SECTIONS[s].name + ": not started yet.";
+          } else if (t[s].done < total) {
+            detail.textContent = SECTIONS[s].name + ": " + t[s].correct + " right so far, " + (total - t[s].done) + " question" + (total - t[s].done === 1 ? "" : "s") + " to go. Keep going!";
+          } else if (t[s].correct === total) {
+            detail.textContent = SECTIONS[s].name + ": perfect — all " + total + " right. Monday doesn’t stand a chance.";
+          } else {
+            detail.textContent = SECTIONS[s].name + " done: " + t[s].correct + " of " + total + " right. Peek at the explanations you missed, then redo it if you like.";
+          }
+        });
+
+        document.getElementById("sb-label").textContent = "Round " + currentRound;
+        document.getElementById("sb-correct").textContent = t.correct;
+        document.getElementById("sb-done").textContent = t.done + " of " + TOTAL + " answered";
+        document.getElementById("sb-fill").style.width = (t.done / TOTAL * 100) + "%";
+        document.getElementById("sb-track").setAttribute("aria-valuenow", t.done);
+        document.getElementById("finish-score").textContent = t.correct;
+
+        var h = document.getElementById("finish-h");
+        var msg = document.getElementById("finish-msg");
+        if (t.done === 0) {
+          h.textContent = "Your finish line";
+          msg.textContent = "Answer all 32 questions and your final score will land here. Take your time — reading the explanations is where the learning happens.";
+        } else if (t.done < TOTAL) {
+          h.textContent = "You’re on your way";
+          msg.textContent = t.correct + " right so far, with " + (TOTAL - t.done) + " question" + (TOTAL - t.done === 1 ? "" : "s") + " left. Finish them all to see your final score.";
+        } else if (t.correct >= 29) {
+          h.textContent = "Monday-ready, Ethan!";
+          msg.textContent = "That is a seriously strong warm-up across all three tests. Give the quick reviews one last skim on Monday morning and walk in confident.";
+        } else if (t.correct >= 24) {
+          h.textContent = "Strong work!";
+          msg.textContent = "You know most of this cold. Look back at the few you missed, read those explanations once more, and you’ll be in great shape for Monday.";
+        } else if (t.correct >= 17) {
+          h.textContent = "Good warm-up — now the useful part";
+          msg.textContent = "Every miss just showed you exactly what to review. Re-read the quick review for your trickiest section, then hit Try again and watch the score climb.";
+        } else {
+          h.textContent = "Great start — this is what practice is for";
+          msg.textContent = "Nobody needs a perfect practice run. Go back through the quick reviews slowly, one section at a time, then try again. The second run is always better.";
+        }
+      }
+
+      function resetSection(section) {
+        Object.keys(answers).forEach(function (key) {
+          if (answers[key].section === section) delete answers[key];
+        });
+        groups().forEach(function (g) { if (g.section === section) renderGroup(g); });
+        updateScores();
+      }
+
+      groups().forEach(renderGroup);
+      updateScores();
+
+      document.querySelectorAll("[data-redo]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var section = btn.getAttribute("data-redo");
+          resetSection(section);
+          document.getElementById(section).scrollIntoView();
+        });
+      });
+
+      document.querySelectorAll("[data-round]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentRound = Number(btn.getAttribute("data-round"));
+          answers = answersByRound[currentRound];
+          document.querySelectorAll("[data-round]").forEach(function (b) {
+            b.setAttribute("aria-pressed", Number(b.getAttribute("data-round")) === currentRound ? "true" : "false");
+          });
+          document.getElementById("round-note").textContent = currentRound === 2
+            ? "You\u2019re on Round 2 \u2014 all new questions. Each round keeps its own score."
+            : "You\u2019re on Round 1 \u2014 the first set. Each round keeps its own score.";
+          groups().forEach(renderGroup);
+          updateScores();
+        });
+      });
+
+      document.getElementById("try-again").addEventListener("click", function () {
+        answersByRound[currentRound] = {};
+        answers = answersByRound[currentRound];
+        groups().forEach(renderGroup);
+        updateScores();
+        window.scrollTo(0, 0);
+      });
+    </script>
+  </body>
+</html>

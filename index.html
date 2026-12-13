@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ethan's Practice Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e8f1f8;
+        --ink: #16324a;
+        --muted: #4f6a7e;
+        --card: #ffffff;
+        --line: #c9dbe8;
+        --teal: #0e7c7b;
+        --teal-deep: #0a5f5e;
+        --teal-soft: #d5efec;
+        --coral: #e45a3c;
+        --coral-deep: #bf3f24;
+        --coral-soft: #fde2d9;
+        --sun: #f6b73c;
+        --note-bg: #d8e8f3;
+        --shadow: 0 14px 34px rgba(22, 50, 74, .12);
+        --dot: rgba(22, 50, 74, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1c29;
+          --ink: #eef6fb;
+          --muted: #a9c1d2;
+          --card: #172b3d;
+          --line: #2a4359;
+          --teal: #159b98;
+          --teal-deep: #35c4c0;
+          --teal-soft: #123d40;
+          --coral: #d95032;
+          --coral-deep: #ff8a6d;
+          --coral-soft: #44251e;
+          --sun: #f6b73c;
+          --note-bg: #162b3e;
+          --shadow: 0 14px 34px rgba(0, 0, 0, .35);
+          --dot: rgba(238, 246, 251, .09);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle, var(--dot) 1.6px, transparent 1.7px) 0 0 / 26px 26px,
+          var(--bg);
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        width: min(1020px, 100%);
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 64px) clamp(18px, 5vw, 48px) 48px;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: clamp(28px, 5vw, 44px);
+      }
+      .hi {
+        display: inline-block;
+        background: var(--sun);
+        color: #3d2a00;
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: .02em;
+        padding: 4px 14px;
+        border-radius: 999px;
+        transform: rotate(-2deg);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 800;
+        font-size: clamp(38px, 7vw, 60px);
+        line-height: 1.05;
+        letter-spacing: -.01em;
+        margin: 0 0 10px;
+      }
+      .lede {
+        font-size: clamp(18px, 2.6vw, 21px);
+        color: var(--muted);
+        margin: 0;
+        max-width: 34ch;
+      }
+      .header-art { flex: 0 0 auto; width: clamp(110px, 20vw, 180px); height: auto; }
+      @media (max-width: 560px) {
+        .header-art { display: none; }
+      }
+
+      /* ---------- Cards ---------- */
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(18px, 3vw, 28px);
+      }
+      @media (max-width: 680px) {
+        .cards { grid-template-columns: 1fr; }
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        text-decoration: none;
+        color: inherit;
+        transition: transform .16s ease, box-shadow .16s ease;
+      }
+      .card:hover { transform: translateY(-4px); }
+      .card:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        .card { transition: none; }
+        .card:hover { transform: none; }
+      }
+      .card-art { display: block; width: 100%; height: auto; }
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 22px 24px 24px;
+      }
+      h2 {
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 800;
+        font-size: clamp(25px, 3.4vw, 30px);
+        line-height: 1.12;
+        margin: 0 0 8px;
+      }
+      .desc { color: var(--muted); font-size: 17px; margin: 0 0 16px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+      .chips li {
+        font-weight: 700;
+        font-size: 14.5px;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .card--teal .chips li { background: var(--teal-soft); color: var(--teal-deep); }
+      .card--coral .chips li { background: var(--coral-soft); color: var(--coral-deep); }
+      .start {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 60px;
+        border-radius: 16px;
+        color: #ffffff;
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 800;
+        font-size: 21px;
+        letter-spacing: .01em;
+      }
+      .card--teal .start { background: var(--teal); }
+      .card--coral .start { background: var(--coral); }
+      .start svg { width: 22px; height: 22px; flex: 0 0 auto; }
+
+      /* ---------- Footer note ---------- */
+      .note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        background: var(--note-bg);
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-top: clamp(22px, 4vw, 34px);
+        font-size: 16.5px;
+        font-weight: 700;
+      }
+      .note svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="hi">Hi, Ethan!</span>
+          <h1>Ethan&rsquo;s Practice Hub</h1>
+          <p class="lede">Pick a practice set and go!</p>
+        </div>
+        <!-- Decorative star badge -->
+        <svg class="header-art" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="78" fill="none" stroke="#f6b73c" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <circle cx="90" cy="90" r="58" fill="#f6b73c"/>
+          <path d="M90 52l11.6 23.5 25.9 3.8-18.8 18.3 4.5 25.8L90 111.2l-23.2 12.2 4.5-25.8-18.8-18.3 25.9-3.8z" fill="#ffffff"/>
+          <circle cx="18" cy="42" r="5" fill="#0e7c7b"/>
+          <circle cx="164" cy="58" r="6" fill="#e45a3c"/>
+          <circle cx="150" cy="152" r="5" fill="#0e7c7b"/>
+          <path d="M28 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#e45a3c"/>
+        </svg>
+      </header>
+
+      <div class="cards">
+        <!-- Monday tests -->
+        <a class="card card--teal" href="monday.html" target="_blank" rel="noopener">
+          <svg class="card-art" viewBox="0 0 480 200" aria-hidden="true">
+            <rect width="480" height="200" fill="#0e7c7b"/>
+            <circle cx="52" cy="36" r="26" fill="#0a6564"/>
+            <circle cx="446" cy="172" r="38" fill="#0a6564"/>
+            <circle cx="420" cy="34" r="7" fill="#f6b73c"/>
+            <circle cx="36" cy="168" r="6" fill="#f6b73c"/>
+            <path d="M74 84l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#ffffff" opacity=".85"/>
+            <!-- open book -->
+            <path d="M240 58c-22-13-52-16-82-9v98c30-7 60-4 82 9 22-13 52-16 82-9V49c-30-7-60-4-82 9z" fill="#084f4e"/>
+            <path d="M240 66c-20-12-47-15-74-9v84c27-6 54-3 74 9 20-12 47-15 74-9V57c-27-6-54-3-74 9z" fill="#ffffff"/>
+            <path d="M240 66v84" stroke="#c9dbe8" stroke-width="3"/>
+            <g stroke="#9fc6c2" stroke-width="5" stroke-linecap="round">
+              <path d="M182 78c14-2 27-1 40 4"/>
+              <path d="M182 96c14-2 27-1 40 4"/>
+              <path d="M182 114c11-1.6 21-1 31 2"/>
+              <path d="M258 82c13-5 26-6 40-4"/>
+              <path d="M258 100c13-5 26-6 40-4"/>
+            </g>
+            <path d="M276 108l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.7-8.9 4.7 1.7-9.8-7.1-7 9.9-1.4z" fill="#f6b73c"/>
+            <!-- pencil -->
+            <g transform="rotate(38 372 128)">
+              <rect x="360" y="72" width="20" height="86" rx="4" fill="#f6b73c"/>
+              <rect x="360" y="72" width="20" height="12" rx="4" fill="#e45a3c"/>
+              <path d="M360 158h20l-10 22z" fill="#f3d9b8"/>
+              <path d="M365.5 170h9l-4.5 10z" fill="#16324a"/>
+            </g>
+            <text x="96" y="146" font-family="'Baloo 2', sans-serif" font-size="30" font-weight="800" fill="#ffffff" opacity=".9" transform="rotate(-8 96 146)">Aa</text>
+          </svg>
+          <div class="card-body">
+            <h2>Monday Tests Practice</h2>
+            <p class="desc">Poetry, morphology &amp; math &mdash; with a quick review before each section.</p>
+            <ul class="chips">
+              <li>Rounds 1 and 2</li>
+              <li>64 questions</li>
+            </ul>
+            <span class="start">Start
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Pre-algebra -->
+        <a class="card card--coral" href="pre-algebra.html" target="_blank" rel="noopener">
+          <svg class="card-art" viewBox="0 0 480 200" aria-hidden="true">
+            <rect width="480" height="200" fill="#e45a3c"/>
+            <circle cx="440" cy="30" r="30" fill="#cf4a2d"/>
+            <circle cx="30" cy="178" r="36" fill="#cf4a2d"/>
+            <circle cx="58" cy="40" r="7" fill="#f6b73c"/>
+            <path d="M410 120l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#ffffff" opacity=".85"/>
+            <text x="62" y="118" font-family="'Baloo 2', sans-serif" font-size="34" font-weight="800" fill="#ffffff" opacity=".55" transform="rotate(-10 62 118)">&divide;</text>
+            <text x="398" y="80" font-family="'Baloo 2', sans-serif" font-size="30" font-weight="800" fill="#ffffff" opacity=".55" transform="rotate(10 398 80)">&times;</text>
+            <!-- board -->
+            <rect x="128" y="34" width="224" height="132" rx="14" fill="#16324a"/>
+            <rect x="128" y="34" width="224" height="132" rx="14" fill="none" stroke="#f3d9b8" stroke-width="7"/>
+            <text x="240" y="96" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-size="42" font-weight="800" fill="#ffffff">2x + 3 = 11</text>
+            <!-- number line -->
+            <g stroke="#7fa6c2" stroke-width="3" stroke-linecap="round">
+              <path d="M164 132h152"/>
+              <path d="M180 124v16M212 124v16M244 124v16M276 124v16M308 124v16"/>
+            </g>
+            <circle cx="276" cy="132" r="8" fill="#f6b73c"/>
+            <text x="276" y="160" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-size="16" font-weight="800" fill="#f6b73c">x = 4</text>
+            <!-- chalk -->
+            <g transform="rotate(-24 372 158)">
+              <rect x="348" y="150" width="46" height="13" rx="6.5" fill="#ffffff"/>
+            </g>
+          </svg>
+          <div class="card-body">
+            <h2>Pre-Algebra Practice</h2>
+            <p class="desc">Equations, integers &amp; order of operations &mdash; Level 2 is the harder round.</p>
+            <ul class="chips">
+              <li>Levels 1 and 2</li>
+              <li>48 questions</li>
+            </ul>
+            <span class="start">Start
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+        Bookmark this page &mdash; new practice will show up here.
+      </p>
+    </main>
+  </body>
+</html>

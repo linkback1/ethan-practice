@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ethan's Pre-Algebra Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#e9eef9;
+    --grid:rgba(59,91,178,.10);
+    --grid-strong:rgba(59,91,178,.16);
+    --ink:#18233f;
+    --muted:#5a6785;
+    --card:#ffffff;
+    --card-2:#f4f7ff;
+    --line:#d7dff1;
+    --blue:#2456d6;
+    --blue-soft:#e3ebff;
+    --teal:#087f76;
+    --teal-soft:#d9f3ef;
+    --violet:#6d28c9;
+    --violet-soft:#eee3ff;
+    --yellow:#ffb627;
+    --yellow-soft:#fff1cf;
+    --green:#117a45;
+    --green-soft:#dcf5e6;
+    --green-line:#38a86b;
+    --red:#c2362f;
+    --red-soft:#ffe3df;
+    --red-line:#e0655c;
+    --shadow:0 10px 28px rgba(24,35,63,.09);
+    --sticky:rgba(255,255,255,.94);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1424;
+      --grid:rgba(125,155,235,.07);
+      --grid-strong:rgba(125,155,235,.12);
+      --ink:#eef2ff;
+      --muted:#a9b4d0;
+      --card:#172138;
+      --card-2:#1c2945;
+      --line:#2c3a5e;
+      --blue:#7ea2ff;
+      --blue-soft:#1d2f63;
+      --teal:#4fd1c2;
+      --teal-soft:#123b3d;
+      --violet:#bd93ff;
+      --violet-soft:#322154;
+      --yellow:#ffcb57;
+      --yellow-soft:#453310;
+      --green:#62dc98;
+      --green-soft:#123a27;
+      --green-line:#35a86b;
+      --red:#ff9a92;
+      --red-soft:#4a1f1d;
+      --red-line:#c65a52;
+      --shadow:0 10px 28px rgba(0,0,0,.28);
+      --sticky:rgba(20,29,50,.95);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(var(--grid-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
+    background-size:24px 24px,24px 24px,120px 120px,120px 120px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(920px,100%);margin:0 auto;padding:20px 16px 56px}
+  h1,h2,h3{font-family:"Fredoka","Nunito",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:.1px}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:26px;
+    box-shadow:var(--shadow);
+    padding:34px 30px 28px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:8px;
+    background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--teal) 33.3% 66.6%,var(--violet) 66.6% 100%);
+  }
+  .hero-symbols{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hero-symbols span{
+    position:absolute;font-family:"Fredoka",sans-serif;font-weight:700;
+    color:var(--blue);opacity:.13;line-height:1;user-select:none;
+  }
+  .hero-symbols span:nth-child(1){font-size:110px;right:22px;top:6px;transform:rotate(8deg)}
+  .hero-symbols span:nth-child(2){font-size:54px;right:150px;top:96px;color:var(--teal);transform:rotate(-10deg)}
+  .hero-symbols span:nth-child(3){font-size:66px;right:44px;bottom:14px;color:var(--violet);transform:rotate(-6deg)}
+  .hero-symbols span:nth-child(4){font-size:38px;right:210px;top:22px;color:var(--yellow);opacity:.35}
+  .hero-inner{position:relative;max-width:650px}
+  .hello{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--yellow-soft);color:var(--ink);
+    font-weight:900;font-size:.86rem;
+    padding:6px 13px;border-radius:999px;margin-bottom:14px;
+  }
+  .hello .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
+  .hero h1{font-size:clamp(2rem,6vw,3.15rem);font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{font-size:1.08rem;color:var(--muted);font-weight:700;margin:14px 0 0;max-width:580px}
+  .hero p strong{color:var(--ink)}
+  .missions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;position:relative}
+  .mission{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    min-height:48px;padding:7px 16px 7px 8px;border-radius:999px;
+    background:var(--card-2);border:2px solid var(--line);
+    font-weight:900;font-size:.95rem;transition:border-color .15s, transform .15s;
+  }
+  .mission:hover{transform:translateY(-1px)}
+  .mission .n{
+    width:32px;height:32px;border-radius:50%;flex:none;
+    display:grid;place-items:center;color:#fff;
+    font-family:"Fredoka",sans-serif;font-size:1rem;
+  }
+  .mission.m1 .n{background:#2456d6}.mission.m2 .n{background:#087f76}.mission.m3 .n{background:#6d28c9}
+  .mission small{color:var(--muted);font-weight:800}
+
+  .level-toggle{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:var(--card-2);border:2px solid var(--line);border-radius:19px;
+    padding:6px;margin-top:22px;position:relative;max-width:540px;
+  }
+  .level-btn{
+    min-height:60px;border:2px solid transparent;background:transparent;color:var(--muted);
+    border-radius:14px;padding:8px 10px;line-height:1.12;
+    font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:1.14rem;
+    transition:background .15s, color .15s;
+  }
+  .level-btn small{display:block;font-family:"Nunito",sans-serif;font-size:.79rem;font-weight:800;margin-top:2px}
+  .level-btn:not(.active):hover{color:var(--ink);background:var(--card)}
+  .level-btn.active{background:#2456d6;color:#fff;box-shadow:0 6px 16px rgba(36,86,214,.30)}
+  .level-btn.active small{color:#d7e3ff}
+
+  /* ---------- Sticky score bar ---------- */
+  .scorebar{
+    position:sticky;top:10px;z-index:20;
+    margin-top:16px;
+    background:var(--sticky);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:12px 16px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  }
+  .score-main{display:flex;align-items:baseline;gap:8px;flex:none}
+  .score-main .label{font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .score-main .value{font-family:"Fredoka",sans-serif;font-size:1.55rem;font-weight:700;line-height:1}
+  .score-main .value .of{color:var(--muted);font-size:1.05rem}
+  .score-answered{font-weight:800;color:var(--muted);font-size:.92rem;flex:none}
+  .progress{flex:1 1 160px;min-width:120px;height:14px;border-radius:999px;background:var(--card-2);border:1.5px solid var(--line);overflow:hidden}
+  .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2456d6,#087f76,#6d28c9);transition:width .35s ease}
+  .stars{display:flex;gap:3px;flex:none}
+  .stars svg{width:22px;height:22px;color:var(--line)}
+  .stars svg.earned{color:var(--yellow)}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:44px;scroll-margin-top:96px}
+  section[data-accent="blue"]{--accent:var(--blue);--accent-soft:var(--blue-soft);--accent-solid:#2456d6}
+  section[data-accent="teal"]{--accent:var(--teal);--accent-soft:var(--teal-soft);--accent-solid:#087f76}
+  section[data-accent="violet"]{--accent:var(--violet);--accent-soft:var(--violet-soft);--accent-solid:#6d28c9}
+  .section-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:16px}
+  .section-num{
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.5rem;
+    width:54px;height:54px;border-radius:17px;flex:none;
+    display:grid;place-items:center;color:#fff;background:var(--accent-solid);
+    box-shadow:var(--shadow);
+  }
+  .section-titles{flex:1 1 240px;min-width:0}
+  .section-titles .kicker{font-size:.78rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+  .section-titles h2{font-size:clamp(1.45rem,4.5vw,2rem);font-weight:600}
+  .section-titles p.sub{margin:5px 0 0;color:var(--muted);font-weight:700}
+  .section-score{
+    flex:none;background:var(--card);border:2px solid var(--line);border-radius:999px;
+    padding:7px 15px;font-weight:900;font-size:.95rem;white-space:nowrap;
+  }
+  .section-score b{color:var(--accent)}
+
+  /* Review box */
+  details.review{
+    background:var(--card);border:2px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden;
+  }
+  details.review summary{
+    list-style:none;cursor:pointer;min-height:54px;
+    display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+    padding:12px 18px;font-weight:900;font-size:1.02rem;
+    background:var(--accent-soft);
+  }
+  details.review summary::-webkit-details-marker{display:none}
+  details.review summary .bulb{
+    width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--card);color:var(--accent);
+  }
+  details.review summary .bulb svg{width:18px;height:18px}
+  details.review summary .hint{color:var(--muted);font-weight:800;font-size:.88rem}
+  details.review summary .chev{margin-left:auto;flex:none;color:var(--accent);transition:transform .2s;display:grid;place-items:center}
+  details.review summary .chev svg{width:20px;height:20px}
+  details.review[open] summary .chev{transform:rotate(180deg)}
+  .review-body{padding:18px 20px 20px}
+  .rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  @media (min-width:680px){ .rules.two{grid-template-columns:1fr 1fr;gap:10px 22px} }
+  .rules li{display:flex;gap:10px;font-weight:700;align-items:flex-start}
+  .rules li::before{
+    content:"";width:9px;height:9px;border-radius:3px;flex:none;margin-top:8px;
+    background:var(--accent-solid);transform:rotate(45deg);
+  }
+  .rules b{font-weight:900}
+  .math{font-weight:900;white-space:nowrap}
+  .diagram{margin-top:18px;background:var(--card-2);border:1.5px dashed var(--line);border-radius:16px;padding:16px 14px 10px}
+  .diagram svg{display:block;width:100%;height:auto}
+  .diagram .cap{text-align:center;color:var(--muted);font-weight:800;font-size:.88rem;margin:6px 4px 4px}
+  .pemdas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 2px 8px}
+  .pemdas .step{
+    flex:1 1 118px;max-width:180px;text-align:center;
+    background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 8px 8px;
+  }
+  .pemdas .step .big{font-family:"Fredoka",sans-serif;font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1}
+  .pemdas .step .what{font-weight:900;font-size:.86rem;margin-top:4px;line-height:1.25}
+  .pemdas .step .ex{color:var(--muted);font-weight:800;font-size:.82rem;margin-top:2px}
+
+  /* Questions */
+  .questions{display:grid;gap:16px}
+  .q{
+    background:var(--card);border:2px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .q-top{display:flex;gap:13px;align-items:flex-start}
+  .q-num{
+    flex:none;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:1rem;margin-top:2px;
+  }
+  .q.is-correct .q-num{background:var(--green-soft);color:var(--green)}
+  .q.is-wrong .q-num{background:var(--red-soft);color:var(--red)}
+  .q-text{font-size:1.18rem;font-weight:800;line-height:1.4;padding-top:4px;min-width:0;overflow-wrap:break-word}
+  .q-text .expr{font-weight:900;white-space:nowrap}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+  @media (max-width:420px){ .options.wide{grid-template-columns:1fr} }
+  .opt{
+    display:flex;align-items:center;gap:11px;text-align:left;
+    min-height:58px;padding:9px 14px 9px 10px;
+    background:var(--card-2);color:var(--ink);
+    border:2px solid var(--line);border-radius:15px;
+    font-weight:900;font-size:1.06rem;line-height:1.25;
+    transition:border-color .13s, background .13s, transform .13s;
+    min-width:0;
+  }
+  .opt .letter{
+    flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:var(--card);border:2px solid var(--line);
+    font-family:"Fredoka",sans-serif;font-size:.95rem;color:var(--muted);
+  }
+  .opt .opt-text{min-width:0;overflow-wrap:break-word}
+  .opt:not(:disabled):hover{border-color:var(--accent);transform:translateY(-1px)}
+  .opt:not(:disabled):active{transform:translateY(0)}
+  .opt:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible{
+    outline:3px solid var(--yellow);outline-offset:2px;
+  }
+  .opt:disabled{cursor:default}
+  .opt.dim{opacity:.5}
+  .opt.correct{background:var(--green-soft);border-color:var(--green-line);color:var(--ink)}
+  .opt.correct .letter{background:var(--green-line);border-color:var(--green-line);color:#fff}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red-line)}
+  .opt.wrong .letter{background:var(--red-line);border-color:var(--red-line);color:#fff}
+  .opt .mark{margin-left:auto;flex:none;display:grid;place-items:center}
+  .opt .mark svg{width:21px;height:21px}
+  .opt.correct .mark{color:var(--green)}
+  .opt.wrong .mark{color:var(--red)}
+
+  .feedback{display:none;margin-top:14px;border-radius:14px;padding:13px 16px;font-weight:800}
+  .feedback.show{display:flex;gap:11px;align-items:flex-start}
+  .feedback.good{background:var(--green-soft);color:var(--ink)}
+  .feedback.try{background:var(--yellow-soft);color:var(--ink)}
+  .feedback .f-icon{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-top:1px}
+  .feedback.good .f-icon{background:var(--green-line)}
+  .feedback.try .f-icon{background:#d98e00}
+  .feedback .f-icon svg{width:16px;height:16px}
+  .feedback .f-title{font-weight:900}
+  .feedback .f-why{color:var(--muted);font-weight:800}
+  @media (prefers-color-scheme: dark){ .feedback .f-why{color:var(--ink);opacity:.82} }
+
+  .section-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+  .section-foot .note{color:var(--muted);font-weight:800;font-size:.94rem;flex:1 1 200px}
+  .redo{
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;
+    padding:10px 20px;border-radius:999px;
+    background:var(--card);color:var(--accent);
+    border:2px solid var(--accent);font-weight:900;font-size:.98rem;
+    transition:background .15s;
+  }
+  .redo:hover{background:var(--accent-soft)}
+  .redo svg{width:18px;height:18px}
+
+  /* Finish */
+  .finish{
+    margin-top:48px;background:var(--card);border:2px solid var(--line);
+    border-radius:26px;box-shadow:var(--shadow);padding:32px 26px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .finish::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:8px;
+    background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--teal) 33.3% 66.6%,var(--violet) 66.6% 100%);
+  }
+  .finish .big-stars{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+  .finish .big-stars svg{width:38px;height:38px;color:var(--line)}
+  .finish .big-stars svg.earned{color:var(--yellow)}
+  .finish h2{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:600}
+  .finish p{color:var(--muted);font-weight:800;margin:10px auto 0;max-width:520px;font-size:1.02rem}
+  .finish .final-score{font-family:"Fredoka",sans-serif;font-size:2.6rem;font-weight:700;line-height:1.1;margin-top:14px}
+  .finish .final-score .of{color:var(--muted);font-size:1.5rem}
+  .breakdown{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .breakdown .b{
+    background:var(--card-2);border:2px solid var(--line);border-radius:15px;
+    padding:10px 16px;font-weight:900;font-size:.92rem;min-width:150px;flex:1 1 150px;max-width:230px;
+  }
+  .breakdown .b span{display:block;color:var(--muted);font-size:.8rem;font-weight:800;margin-bottom:2px}
+  .try-again{
+    margin-top:24px;display:inline-flex;align-items:center;gap:10px;
+    min-height:58px;padding:13px 30px;border-radius:999px;border:none;
+    background:#2456d6;color:#fff;font-weight:900;font-size:1.08rem;
+    box-shadow:0 8px 20px rgba(36,86,214,.32);transition:transform .15s, background .15s;
+  }
+  .try-again:hover{background:#1b45b3;transform:translateY(-1px)}
+  .try-again svg{width:20px;height:20px}
+  .scratch{margin-top:20px;color:var(--muted);font-weight:800;font-size:.92rem;text-align:center}
+
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 48px}
+    .hero{padding:28px 20px 22px;border-radius:22px}
+    .hero-symbols span:nth-child(1){font-size:76px;right:8px}
+    .hero-symbols span:nth-child(2){display:none}
+    .hero-symbols span:nth-child(4){display:none}
+    .q{padding:17px 15px}
+    .q-text{font-size:1.1rem}
+    .opt{font-size:1rem;padding:8px 11px 8px 8px;gap:8px}
+    .review-body{padding:16px 16px 18px}
+    .scorebar{top:6px;padding:10px 13px;gap:8px 13px}
+    .section-num{width:48px;height:48px;border-radius:15px;font-size:1.3rem}
+    section{scroll-margin-top:118px}
+  }
+  @media print{
+    .scorebar{position:static}
+    .try-again,.redo{display:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-symbols" aria-hidden="true"><span>x</span><span>÷</span><span>²</span><span>−5</span></div>
+    <div class="hero-inner">
+      <span class="hello"><span class="dot"></span> A head start on pre-algebra</span>
+      <h1>Let&rsquo;s crack the code, <em>Ethan</em>.</h1>
+      <p id="hero-copy">Pre-algebra is just math with a few mystery letters in it. There are <strong>24 questions</strong> in three missions &mdash; peek at the quick review first, tap an answer, and you&rsquo;ll see right away how it works. Grab some scratch paper!</p>
+    </div>
+    <div class="level-toggle" role="group" aria-label="Choose a level">
+      <button type="button" class="level-btn" data-level="0" aria-pressed="false">Level 1<small>the warm-up</small></button>
+      <button type="button" class="level-btn active" data-level="1" aria-pressed="true">Level 2<small>a little harder</small></button>
+    </div>
+    <nav class="missions" id="missions-nav" aria-label="Practice sections"></nav>
+  </header>
+
+  <div class="scorebar" aria-label="Your score so far">
+    <div class="score-main">
+      <span class="label" id="score-label">Level 2 score</span>
+      <span class="value"><span id="score-correct">0</span><span class="of"> / 24</span></span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <span class="score-answered" id="score-answered">0 answered</span>
+    <span class="stars" id="bar-stars" aria-hidden="true"></span>
+  </div>
+
+  <main id="sections"></main>
+
+  <div class="finish" id="finish">
+    <div class="big-stars" id="finish-stars" aria-hidden="true"></div>
+    <h2 id="finish-title">Your finish line</h2>
+    <p id="finish-message">Answer all 24 questions and your final score will show up here. One star for every mission you complete!</p>
+    <div class="final-score"><span id="final-correct">0</span><span class="of"> / 24</span></div>
+    <div class="breakdown" id="breakdown"></div>
+    <button type="button" class="try-again" id="try-again">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>
+      Try Again &mdash; start over
+    </button>
+  </div>
+
+  <p class="scratch">Stuck on one? Draw it, use a number line, or work backwards &mdash; that&rsquo;s what real mathematicians do.</p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.95 6.25 6.85.82-5.06 4.7 1.35 6.76L12 17.5l-6.09 3.23 1.35-6.76-5.06-4.7 6.85-.82z"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+  var REDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>';
+
+  function numberLine(){
+    var ticks = "", labels = "", i, x;
+    for(i = -5; i <= 5; i++){
+      x = 60 + (i + 5) * 56;
+      var isZero = i === 0;
+      ticks += '<line x1="'+x+'" y1="'+(isZero?52:58)+'" x2="'+x+'" y2="'+(isZero?84:78)+'" stroke="currentColor" stroke-width="'+(isZero?3.5:2.4)+'" stroke-linecap="round" opacity="'+(isZero?1:.55)+'"/>';
+      labels += '<text x="'+x+'" y="106" text-anchor="middle" font-size="17" font-weight="'+(isZero?900:800)+'" fill="currentColor" font-family="Nunito, sans-serif">'+(i<0 ? "\u2212"+Math.abs(i) : i)+'</text>';
+    }
+    return '<svg viewBox="0 0 680 122" role="img" aria-label="A number line from negative 5 to positive 5. Negative 3 and positive 3 are the same distance from zero.">'
+      + '<g style="color:var(--ink)">'
+      + '<path d="M172 34 Q 256 2 340 30" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>'
+      + '<path d="M340 30 Q 424 2 508 34" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round"/>'
+      + '<text x="256" y="18" text-anchor="middle" font-size="15" font-weight="900" fill="var(--teal)" font-family="Nunito, sans-serif">3 steps</text>'
+      + '<text x="424" y="18" text-anchor="middle" font-size="15" font-weight="900" fill="var(--teal)" font-family="Nunito, sans-serif">3 steps</text>'
+      + '<line x1="18" y1="68" x2="662" y2="68" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".7"/>'
+      + '<path d="M18 68 l14 -7 v14 z" fill="currentColor" opacity=".7"/>'
+      + '<path d="M662 68 l-14 -7 v14 z" fill="currentColor" opacity=".7"/>'
+      + ticks + labels
+      + '<circle cx="172" cy="68" r="8" fill="var(--teal)"/>'
+      + '<circle cx="508" cy="68" r="8" fill="var(--teal)"/>'
+      + '<circle cx="340" cy="68" r="6" fill="var(--ink)"/>'
+      + '</g></svg>';
+  }
+
+  function balance(){
+    return '<svg viewBox="0 0 680 168" role="img" aria-label="An equation is like a balance scale: x plus 3 on one side equals 8 on the other, so whatever you do to one side you must do to the other.">'
+      + '<g font-family="Fredoka, Nunito, sans-serif">'
+      + '<line x1="340" y1="34" x2="340" y2="132" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>'
+      + '<line x1="130" y1="42" x2="550" y2="42" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>'
+      + '<circle cx="340" cy="34" r="11" fill="var(--blue)"/>'
+      + '<path d="M292 152 h96 l-14 -20 h-68 z" fill="var(--muted)"/>'
+      + '<line x1="130" y1="42" x2="76" y2="104" stroke="var(--muted)" stroke-width="3"/>'
+      + '<line x1="130" y1="42" x2="184" y2="104" stroke="var(--muted)" stroke-width="3"/>'
+      + '<line x1="550" y1="42" x2="496" y2="104" stroke="var(--muted)" stroke-width="3"/>'
+      + '<line x1="550" y1="42" x2="604" y2="104" stroke="var(--muted)" stroke-width="3"/>'
+      + '<path d="M58 104 h144 a72 30 0 0 1 -144 0 z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="3"/>'
+      + '<path d="M478 104 h144 a72 30 0 0 1 -144 0 z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="3"/>'
+      + '<rect x="78" y="62" width="48" height="42" rx="9" fill="var(--blue)"/>'
+      + '<text x="102" y="93" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">x</text>'
+      + '<rect x="134" y="74" width="38" height="30" rx="8" fill="var(--yellow)"/>'
+      + '<text x="153" y="97" text-anchor="middle" font-size="20" font-weight="700" fill="#4a3200">+3</text>'
+      + '<rect x="524" y="62" width="52" height="42" rx="9" fill="var(--blue)"/>'
+      + '<text x="550" y="93" text-anchor="middle" font-size="28" font-weight="700" fill="#ffffff">8</text>'
+      + '<text x="340" y="92" text-anchor="middle" font-size="34" font-weight="700" fill="var(--ink)">=</text>'
+      + '</g></svg>';
+  }
+
+  var LEVEL1 = [
+    {
+      id: "section-1",
+      accent: "blue",
+      num: "1",
+      kicker: "Mission 1 · Mystery letters",
+      title: "Variables, Expressions & Equations",
+      short: "Mystery Letters",
+      sub: "Find the number hiding behind the letter.",
+      review:
+        '<ul class="rules two">'
+        + '<li><span>A <b>variable</b> is a letter that stands for a number, like <span class="math">x</span> or <span class="math">n</span>.</span></li>'
+        + '<li><span><span class="math">3x</span> means <span class="math">3 × x</span> &mdash; the times sign is just hiding.</span></li>'
+        + '<li><span>To solve an equation, do the <b>opposite operation</b> to both sides.</span></li>'
+        + '<li><span>Undo <span class="math">+</span> with <span class="math">−</span>, and undo <span class="math">×</span> with <span class="math">÷</span>.</span></li>'
+        + '</ul>'
+        + '<div class="diagram">' + balance()
+        + '<p class="cap">An equation is a balance scale: <span class="math">x + 3 = 8</span>. Take 3 off both sides and <span class="math">x = 5</span>.</p></div>',
+      questions: [
+        { q: 'If <span class="expr">x = 4</span>, what is <span class="expr">3x + 2</span>?',
+          options: ["9","14","20","12"], answer: 1,
+          why: "3 × 4 = 12, then 12 + 2 = 14." },
+        { q: 'Solve: <span class="expr">x + 7 = 15</span>',
+          options: ["x = 22","x = 8","x = 7","x = 9"], answer: 1,
+          why: "Undo +7 by subtracting 7: 15 − 7 = 8." },
+        { q: 'Solve: <span class="expr">4x = 28</span>',
+          options: ["x = 7","x = 24","x = 32","x = 6"], answer: 0,
+          why: "Undo ×4 by dividing: 28 ÷ 4 = 7." },
+        { q: 'Solve: <span class="expr">x ÷ 3 = 6</span>',
+          options: ["x = 2","x = 9","x = 18","x = 3"], answer: 2,
+          why: "Undo ÷3 by multiplying: 6 × 3 = 18." },
+        { q: 'Solve: <span class="expr">x − 9 = 5</span>',
+          options: ["x = 14","x = 4","x = 45","x = 9"], answer: 0,
+          why: "Undo −9 by adding 9: 5 + 9 = 14." },
+        { q: 'Which expression means &ldquo;5 more than a number <span class="expr">n</span>&rdquo;?',
+          options: ["5n","n − 5","n + 5","5 − n"], answer: 2,
+          why: "&ldquo;5 more than n&rdquo; means start with n and add 5: n + 5." },
+        { q: 'If <span class="expr">y = 6</span>, what is <span class="expr">y² − 10</span>?',
+          options: ["2","26","36","16"], answer: 1,
+          why: "y² = 6 × 6 = 36, then 36 − 10 = 26." },
+        { q: 'Solve: <span class="expr">2x + 3 = 11</span>',
+          options: ["x = 7","x = 4","x = 5","x = 14"], answer: 1,
+          why: "Subtract 3 first: 2x = 8, then divide by 2: x = 4." }
+      ]
+    },
+    {
+      id: "section-2",
+      accent: "teal",
+      num: "2",
+      kicker: "Mission 2 · Below zero",
+      title: "Integers & the Number Line",
+      short: "Below Zero",
+      sub: "Negative numbers, cold days, and trips left and right.",
+      review:
+        '<ul class="rules two">'
+        + '<li><span><b>Negative numbers</b> are less than zero, like <span class="math">−5</span>.</span></li>'
+        + '<li><span>On a number line, numbers get <b>bigger to the right</b>.</span></li>'
+        + '<li><span><b>Absolute value</b> is distance from zero, so it is never negative: <span class="math">|−3| = 3</span>.</span></li>'
+        + '<li><span><b>Opposites</b> are the same distance from zero, on opposite sides.</span></li>'
+        + '</ul>'
+        + '<div class="diagram">' + numberLine()
+        + '<p class="cap"><span class="math">−3</span> and <span class="math">3</span> are opposites &mdash; both are 3 steps from zero.</p></div>',
+      questions: [
+        { q: '<span class="expr">−5 + 3 =</span>',
+          options: ["−8","−2","2","8"], answer: 1,
+          why: "Start at −5, move 3 steps right: −2." },
+        { q: '<span class="expr">−4 − 6 =</span>',
+          options: ["2","−2","−10","10"], answer: 2,
+          why: "Start at −4, move 6 steps left: −10." },
+        { q: '<span class="expr">7 + (−9) =</span>',
+          options: ["16","−2","2","−16"], answer: 1,
+          why: "Adding −9 moves you 9 steps left from 7: −2." },
+        { q: 'Which number is greater?',
+          options: ["−8","−3","They are equal"], answer: 1,
+          why: "−3 is closer to zero (farther right), so it&rsquo;s greater." },
+        { q: 'What is the absolute value of <span class="expr">−12</span>, written <span class="expr">|−12|</span>?',
+          options: ["−12","0","12","21"], answer: 2,
+          why: "Absolute value is distance from zero: 12." },
+        { q: 'The temperature is <span class="expr">−2°F</span>. It drops 5 degrees. What is the new temperature?',
+          options: ["3°F","−7°F","−3°F","7°F"], answer: 1,
+          why: "Start at −2 and go 5 colder: −2 − 5 = −7°F." },
+        { q: '<span class="expr">−6 × 2 =</span>',
+          options: ["12","−12","−4","8"], answer: 1,
+          why: "A negative times a positive is negative: −12." },
+        { q: 'What is the opposite of <span class="expr">−9</span>?',
+          options: ["−9","0","9","19"], answer: 2,
+          why: "Same distance from zero, other side: 9." }
+      ]
+    },
+    {
+      id: "section-3",
+      accent: "violet",
+      num: "3",
+      kicker: "Mission 3 · Order & powers",
+      title: "Order of Operations, Factors & Exponents",
+      short: "Order & Powers",
+      sub: "Do the steps in the right order and the answer falls out.",
+      review:
+        '<ul class="rules">'
+        + '<li><span><b>PEMDAS:</b> Parentheses first, then Exponents, then Multiply/Divide left to right, then Add/Subtract left to right.</span></li>'
+        + '<li><span>An <b>exponent</b> tells how many times to multiply the base by itself: <span class="math">2³ = 2 × 2 × 2</span>.</span></li>'
+        + '<li><span><b>GCF</b> is the greatest factor two numbers share. <b>LCM</b> is the smallest multiple they share.</span></li>'
+        + '<li><span>A <b>prime number</b> has exactly two factors: 1 and itself.</span></li>'
+        + '</ul>'
+        + '<div class="diagram"><div class="pemdas">'
+        + '<div class="step"><div class="big">( )</div><div class="what">1. Parentheses</div><div class="ex">inside first</div></div>'
+        + '<div class="step"><div class="big">x²</div><div class="what">2. Exponents</div><div class="ex">powers next</div></div>'
+        + '<div class="step"><div class="big">× ÷</div><div class="what">3. Multiply / Divide</div><div class="ex">left to right</div></div>'
+        + '<div class="step"><div class="big">+ −</div><div class="what">4. Add / Subtract</div><div class="ex">left to right</div></div>'
+        + '</div><p class="cap">Same problem, different order, different answer &mdash; that&rsquo;s why PEMDAS exists.</p></div>',
+      questions: [
+        { q: '<span class="expr">3 + 4 × 2 =</span>',
+          options: ["14","11","24","10"], answer: 1,
+          why: "Multiply first: 4 × 2 = 8, then 3 + 8 = 11." },
+        { q: '<span class="expr">(3 + 4) × 2 =</span>',
+          options: ["11","14","10","24"], answer: 1,
+          why: "Parentheses first: 7 × 2 = 14." },
+        { q: '<span class="expr">20 ÷ 4 + 3 =</span>',
+          options: ["8","5","23","2"], answer: 0,
+          why: "Divide first: 20 ÷ 4 = 5, then 5 + 3 = 8." },
+        { q: '<span class="expr">2³ =</span>',
+          options: ["6","8","9","5"], answer: 1,
+          why: "2 × 2 × 2 = 8." },
+        { q: 'What is the <span class="expr">GCF</span> (greatest common factor) of 12 and 18?',
+          options: ["3","6","36","2"], answer: 1,
+          why: "12 and 18 share 1, 2, 3, and 6 &mdash; the greatest is 6." },
+        { q: 'What is the <span class="expr">LCM</span> (least common multiple) of 4 and 6?',
+          options: ["24","2","12","10"], answer: 2,
+          why: "Multiples of 4: 4, 8, 12&hellip; of 6: 6, 12&hellip; first match is 12." },
+        { q: 'Which number is prime?',
+          options: ["15","21","17","27"], answer: 2,
+          why: "17&rsquo;s only factors are 1 and 17." },
+        { q: '<span class="expr">5² − 4 × 3 =</span>',
+          options: ["33","13","3","63"], answer: 1,
+          why: "5² = 25 and 4 × 3 = 12, then 25 − 12 = 13." }
+      ]
+    }
+  ];
+
+  var LEVEL2 = [
+    {
+      id: "section-1",
+      accent: "blue",
+      num: "1",
+      kicker: "Mission 1 · Equations, harder",
+      title: "Two-Step Equations &amp; Like Terms",
+      short: "Harder Equations",
+      sub: "Two moves to free x &mdash; in the right order.",
+      review:
+        '<ul class="rules two">'
+        + '<li><span><b>Two-step equations:</b> undo addition or subtraction <b>first</b>, then multiplication or division.</span></li>'
+        + '<li><span><b>Combine like terms:</b> <span class="math">4x + 3x = 7x</span> &mdash; same letter, just add the numbers.</span></li>'
+        + '<li><span><b>Distributive property:</b> <span class="math">3(x + 4) = 3x + 12</span> &mdash; multiply every term inside.</span></li>'
+        + '<li><span>An <b>inequality</b> solution makes the statement true. <span class="math">&lt;</span> means &ldquo;less than&rdquo; &mdash; equal doesn&rsquo;t count!</span></li>'
+        + '</ul>'
+        + '<div class="diagram"><div class="pemdas">'
+        + '<div class="step"><div class="big">+ &minus;</div><div class="what">1. Undo + or &minus;</div><div class="ex">get the x-term alone</div></div>'
+        + '<div class="step"><div class="big">&times; &divide;</div><div class="what">2. Undo &times; or &divide;</div><div class="ex">free the x</div></div>'
+        + '<div class="step"><div class="big">x =</div><div class="what">3. Check it</div><div class="ex">plug it back in</div></div>'
+        + '</div><p class="cap">Example: <span class="math">2x + 4 = 12</span> &rarr; subtract 4: <span class="math">2x = 8</span> &rarr; divide by 2: <span class="math">x = 4</span>.</p></div>',
+      questions: [
+        { q: 'Solve: <span class="expr">3x + 5 = 20</span>',
+          options: ["x = 5","x = 15","x = 25","x = 3"], answer: 0,
+          why: "Subtract 5: 3x = 15. Divide by 3: x = 5." },
+        { q: 'Solve: <span class="expr">5x − 7 = 18</span>',
+          options: ["x = 11","x = 5","x = 25","x = 3"], answer: 1,
+          why: "Add 7: 5x = 25. Divide by 5: x = 5." },
+        { q: 'If <span class="expr">a = 3</span> and <span class="expr">b = 5</span>, what is <span class="expr">2a + 3b</span>?',
+          options: ["16","21","30","11"], answer: 1,
+          why: "2 × 3 = 6 and 3 × 5 = 15, then 6 + 15 = 21." },
+        { q: 'Solve: <span class="expr">x ÷ 4 + 2 = 6</span>',
+          options: ["x = 16","x = 32","x = 8","x = 1"], answer: 0,
+          why: "Subtract 2: x ÷ 4 = 4. Multiply by 4: x = 16." },
+        { q: 'Which value makes <span class="expr">x + 9 &lt; 15</span> true?',
+          options: ["x = 6","x = 9","x = 3","x = 15"], answer: 2,
+          why: "3 + 9 = 12, and 12 &lt; 15. (6 + 9 = 15, which is not less than 15.)" },
+        { q: 'Simplify: <span class="expr">4x + 3x − x</span>',
+          options: ["6x","8x","7x","6"], answer: 0,
+          why: "4 + 3 − 1 = 6, so 6x." },
+        { q: 'Solve: <span class="expr">7(x − 2) = 35</span>',
+          options: ["x = 3","x = 7","x = 5","x = 33"], answer: 1,
+          why: "Divide by 7: x − 2 = 5. Add 2: x = 7." },
+        { q: 'A number times 6, minus 4, equals 32. What is the number?',
+          options: ["4","6","28","36"], answer: 1,
+          why: "6x − 4 = 32, so 6x = 36 and x = 6." }
+      ]
+    },
+    {
+      id: "section-2",
+      accent: "teal",
+      num: "2",
+      kicker: "Mission 2 · Integers, harder",
+      title: "Integers: Multiply, Divide &amp; More",
+      short: "Harder Integers",
+      sub: "Tricky negatives &mdash; watch the signs.",
+      review:
+        '<ul class="rules two">'
+        + '<li><span><b>Subtracting a negative is adding:</b> <span class="math">−8 − (−3) = −8 + 3</span>.</span></li>'
+        + '<li><span><b>Negative × negative = positive.</b> Two minus signs cancel out.</span></li>'
+        + '<li><span><b>Negative ÷ positive = negative.</b> Different signs, negative answer.</span></li>'
+        + '<li><span><b>Absolute value</b> is distance from zero, so it is never negative: <span class="math">|−3| = 3</span>.</span></li>'
+        + '</ul>'
+        + '<div class="diagram">' + numberLine()
+        + '<p class="cap">Farther left means smaller &mdash; and <span class="math">−3</span> and <span class="math">3</span> are both 3 steps from zero.</p></div>',
+      questions: [
+        { q: '<span class="expr">−8 − (−3) =</span>',
+          options: ["−11","−5","5","11"], answer: 1,
+          why: "Subtracting −3 means add 3: −8 + 3 = −5." },
+        { q: '<span class="expr">−4 × −6 =</span>',
+          options: ["−24","24","−10","10"], answer: 1,
+          why: "Negative times negative is positive: 24." },
+        { q: '<span class="expr">−36 ÷ 9 =</span>',
+          options: ["4","−4","−27","27"], answer: 1,
+          why: "36 ÷ 9 = 4, and negative ÷ positive is negative: −4." },
+        { q: 'Which number is the smallest?',
+          options: ["−1","0","−10","−5"], answer: 2,
+          why: "−10 is farthest left on the number line." },
+        { q: '<span class="expr">|−7| + |3| =</span>',
+          options: ["4","10","−4","21"], answer: 1,
+          why: "|−7| = 7 and |3| = 3, so 7 + 3 = 10." },
+        { q: '<span class="expr">−15 + 20 − 8 =</span>',
+          options: ["3","−3","27","−43"], answer: 1,
+          why: "−15 + 20 = 5, then 5 − 8 = −3." },
+        { q: 'A submarine is at <span class="expr">−120 feet</span>. It rises 45 feet. Where is it now?',
+          options: ["−165 feet","−75 feet","75 feet","−45 feet"], answer: 1,
+          why: "−120 + 45 = −75." },
+        { q: '<span class="expr">(−3)² =</span>',
+          options: ["−9","9","−6","6"], answer: 1,
+          why: "(−3) × (−3) = 9. Negative times negative is positive." }
+      ]
+    },
+    {
+      id: "section-3",
+      accent: "violet",
+      num: "3",
+      kicker: "Mission 3 · Order, ratios &amp; more",
+      title: "Order of Operations, Ratios &amp; More",
+      short: "Ratios &amp; More",
+      sub: "Powers, ratios, percents &mdash; and a square root.",
+      review:
+        '<ul class="rules two">'
+        + '<li><span><b>PEMDAS:</b> Parentheses, Exponents, Multiply/Divide left to right, Add/Subtract left to right.</span></li>'
+        + '<li><span><b>Distributive property:</b> multiply every term inside the parentheses, like <span class="math">2(x + 5) = 2x + 10</span>.</span></li>'
+        + '<li><span><b>Ratios</b> simplify like fractions &mdash; divide both numbers by the same thing.</span></li>'
+        + '<li><span>A <b>unit rate</b> is the price for one. Find it first, then multiply.</span></li>'
+        + '<li><span><b>Percent</b> means out of 100, so 10% of 200 is 20.</span></li>'
+        + '<li><span><span class="math">√81</span> asks: &ldquo;what number times itself is 81?&rdquo;</span></li>'
+        + '</ul>'
+        + '<div class="diagram"><div class="pemdas">'
+        + '<div class="step"><div class="big">( )</div><div class="what">1. Parentheses</div><div class="ex">inside first</div></div>'
+        + '<div class="step"><div class="big">x²</div><div class="what">2. Exponents</div><div class="ex">powers next</div></div>'
+        + '<div class="step"><div class="big">× ÷</div><div class="what">3. Multiply / Divide</div><div class="ex">left to right</div></div>'
+        + '<div class="step"><div class="big">+ −</div><div class="what">4. Add / Subtract</div><div class="ex">left to right</div></div>'
+        + '</div><p class="cap">Same problem, different order, different answer &mdash; that&rsquo;s why PEMDAS exists.</p></div>',
+      questions: [
+        { q: '<span class="expr">2 + 3 × (8 − 5)² =</span>',
+          options: ["29","15","45","11"], answer: 0,
+          why: "Parentheses: 3² = 9. Then 3 × 9 = 27. Then 2 + 27 = 29." },
+        { q: '<span class="expr">4³ ÷ 8 + 5 =</span>',
+          options: ["7","13","21","2"], answer: 1,
+          why: "4³ = 64. 64 ÷ 8 = 8. 8 + 5 = 13." },
+        { q: 'Simplify: <span class="expr">3(x + 4)</span>',
+          options: ["3x + 4","3x + 12","x + 12","7x"], answer: 1,
+          why: "Multiply both terms by 3: 3x + 12." },
+        { q: 'There are 12 apples and 8 oranges. The ratio of apples to oranges in simplest form is&hellip;',
+          options: ["12:8","3:2","2:3","4:3"], answer: 1,
+          why: "Divide both by 4: 3:2." },
+        { q: '3 notebooks cost $9. How much do 7 notebooks cost?',
+          options: ["$18","$21","$27","$16"], answer: 1,
+          why: "One notebook is $3, so 7 × $3 = $21." },
+        { q: 'What is <span class="expr">15% of 200</span>?',
+          options: ["15","30","45","20"], answer: 1,
+          why: "10% of 200 is 20 and 5% is 10, so 15% is 30." },
+        { q: '<span class="expr">√81 =</span>',
+          options: ["8","9","40.5","18"], answer: 1,
+          why: "9 × 9 = 81." },
+        { q: '<span class="expr">6² − 3³ + 10 ÷ 2 =</span>',
+          options: ["14","23","4","41"], answer: 0,
+          why: "36 − 27 + 5 = 14." }
+      ]
+    }
+  ];
+
+  var LEVELS = [
+    { name: "Level 1", sections: LEVEL1,
+      copy: 'Pre-algebra is just math with a few mystery letters in it. There are <strong>24 questions</strong> in three missions &mdash; peek at the quick review first, tap an answer, and you&rsquo;ll see right away how it works. Grab some scratch paper!' },
+    { name: "Level 2", sections: LEVEL2,
+      copy: 'Level 2 turns it up a notch: <strong>24 new, harder questions</strong> in the same three missions &mdash; two-step equations, tricky negatives, ratios, percents, and a square root. Peek at the quick review first, tap an answer, and you&rsquo;ll see the steps. Grab some scratch paper!' }
+  ];
+  var levelIndex = 1; // open on the harder round
+  var SECTIONS = LEVELS[levelIndex].sections;
+
+  var PRAISE = ["Yes! Nailed it.", "Exactly right.", "Boom — correct!", "You got it.", "Sharp work!", "Perfect."];
+  var NUDGE = ["Good try — here&rsquo;s the trick:", "Close! Here&rsquo;s how it goes:", "Not quite — check this step:", "Good effort. The key move:"];
+
+  // state[s][q] = chosen option index, or null
+  var states = LEVELS.map(function(level){
+    return level.sections.map(function(s){ return s.questions.map(function(){ return null; }); });
+  });
+  var state = states[levelIndex];
+  var praiseCount = 0, nudgeCount = 0;
+  var LETTERS = ["A","B","C","D"];
+
+  var main = document.getElementById("sections");
+  var breakdown = document.getElementById("breakdown");
+
+  function renderLevel(){
+    main.innerHTML = "";
+    breakdown.innerHTML = "";
+    document.getElementById("hero-copy").innerHTML = LEVELS[levelIndex].copy;
+    document.getElementById("score-label").textContent = LEVELS[levelIndex].name + " score";
+    document.getElementById("missions-nav").innerHTML = SECTIONS.map(function(section, si){
+      return '<a class="mission m' + (si + 1) + '" href="#' + section.id + '"><span class="n">'
+        + section.num + '</span> ' + section.short + ' <small>8 Qs</small></a>';
+    }).join("");
+    document.querySelectorAll("[data-level]").forEach(function(btn){
+      var active = Number(btn.getAttribute("data-level")) === levelIndex;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+  SECTIONS.forEach(function(section, si){
+    var el = document.createElement("section");
+    el.id = section.id;
+    el.setAttribute("data-accent", section.accent);
+    el.setAttribute("aria-labelledby", section.id + "-title");
+
+    var html = ''
+      + '<div class="section-head">'
+      +   '<div class="section-num" aria-hidden="true">' + section.num + '</div>'
+      +   '<div class="section-titles">'
+      +     '<p class="kicker">' + section.kicker + '</p>'
+      +     '<h2 id="' + section.id + '-title">' + section.title + '</h2>'
+      +     '<p class="sub">' + section.sub + '</p>'
+      +   '</div>'
+      +   '<div class="section-score" id="score-' + si + '"><b>0</b> / 8 correct</div>'
+      + '</div>'
+      + '<details class="review" open>'
+      +   '<summary><span class="bulb">' + BULB + '</span> Quick review <span class="hint">read this first</span>'
+      +   '<span class="chev">' + CHEV + '</span></summary>'
+      +   '<div class="review-body">' + section.review + '</div>'
+      + '</details>'
+      + '<div class="questions">';
+
+    section.questions.forEach(function(question, qi){
+      var wide = question.options.some(function(o){ return o.length > 9; });
+      html += '<article class="q" id="q-' + si + '-' + qi + '">'
+        + '<div class="q-top"><span class="q-num" aria-hidden="true">' + (qi + 1) + '</span>'
+        + '<div class="q-text">' + question.q + '</div></div>'
+        + '<div class="options' + (wide ? ' wide' : '') + '" role="group" aria-label="Answer choices for question ' + (qi + 1) + '">';
+      question.options.forEach(function(option, oi){
+        html += '<button type="button" class="opt" data-section="' + si + '" data-question="' + qi + '" data-option="' + oi + '">'
+          + '<span class="letter" aria-hidden="true">' + LETTERS[oi] + '</span>'
+          + '<span class="opt-text">' + option + '</span>'
+          + '<span class="mark" aria-hidden="true"></span></button>';
+      });
+      html += '</div>'
+        + '<div class="feedback" id="fb-' + si + '-' + qi + '" role="status"></div>'
+        + '</article>';
+    });
+
+    html += '</div>'
+      + '<div class="section-foot">'
+      +   '<span class="note" id="note-' + si + '">8 questions in this mission. You can redo it any time.</span>'
+      +   '<button type="button" class="redo" data-redo="' + si + '">' + REDO + ' Redo this section</button>'
+      + '</div>';
+
+    el.innerHTML = html;
+    main.appendChild(el);
+  });
+
+  // Breakdown boxes
+  SECTIONS.forEach(function(section, si){
+    var d = document.createElement("div");
+    d.className = "b";
+    d.innerHTML = '<span>' + section.short + '</span><span style="display:inline;color:inherit;font-size:1.05rem;font-weight:900" id="break-' + si + '">0 / 8</span>';
+    breakdown.appendChild(d);
+  });
+
+    // Put this level's saved answers back on screen
+    SECTIONS.forEach(function(section, si){
+      section.questions.forEach(function(_, qi){
+        if(state[si][qi] !== null) paintAnswer(si, qi, state[si][qi]);
+      });
+    });
+    updateScores();
+  }
+
+  function renderStars(container, earned){
+    var html = "";
+    for(var i = 0; i < 3; i++){
+      html += STAR.replace("<svg ", '<svg class="' + (i < earned ? "earned" : "") + '" ');
+    }
+    container.innerHTML = html;
+  }
+
+  function counts(){
+    return SECTIONS.map(function(section, si){
+      var answered = 0, correct = 0;
+      section.questions.forEach(function(question, qi){
+        if(state[si][qi] !== null){
+          answered++;
+          if(state[si][qi] === question.answer) correct++;
+        }
+      });
+      return { answered: answered, correct: correct, total: section.questions.length };
+    });
+  }
+
+  function updateScores(){
+    var per = counts();
+    var totalCorrect = 0, totalAnswered = 0, stars = 0;
+
+    per.forEach(function(c, si){
+      totalCorrect += c.correct;
+      totalAnswered += c.answered;
+      if(c.answered === c.total) stars++;
+
+      document.getElementById("score-" + si).innerHTML =
+        "<b>" + c.correct + "</b> / " + c.total + " correct"
+        + (c.answered > 0 && c.answered < c.total ? " · " + c.answered + " done" : "");
+      document.getElementById("break-" + si).textContent = c.correct + " / " + c.total;
+
+      var note = document.getElementById("note-" + si);
+      if(c.answered === 0){
+        note.textContent = "8 questions in this mission. You can redo it any time.";
+      } else if(c.answered < c.total){
+        note.textContent = (c.total - c.answered) + " to go in this mission — keep rolling.";
+      } else if(c.correct === c.total){
+        note.textContent = "Perfect mission — 8 out of 8. Star earned!";
+      } else if(c.correct >= 6){
+        note.textContent = "Mission complete: " + c.correct + " out of 8. Star earned! Redo it if you want the perfect run.";
+      } else {
+        note.textContent = "Mission complete: " + c.correct + " out of 8. Star earned! Peek at the review, then redo it and watch the score climb.";
+      }
+    });
+
+    document.getElementById("score-correct").textContent = totalCorrect;
+    document.getElementById("final-correct").textContent = totalCorrect;
+    document.getElementById("score-answered").textContent = totalAnswered + " answered";
+    document.getElementById("progress-fill").style.width = (totalAnswered / 24 * 100) + "%";
+    document.getElementById("progress-bar").setAttribute("aria-valuenow", totalAnswered);
+    renderStars(document.getElementById("bar-stars"), stars);
+    renderStars(document.getElementById("finish-stars"), stars);
+
+    var title = document.getElementById("finish-title");
+    var message = document.getElementById("finish-message");
+    if(totalAnswered === 24){
+      if(totalCorrect === 24){
+        title.textContent = "Perfect 24, Ethan!";
+        message.textContent = "Every mystery letter found, every negative number tamed. That is real pre-algebra — and you just did it in 5th grade.";
+      } else if(totalCorrect >= 20){
+        title.textContent = "Outstanding work, Ethan!";
+        message.textContent = "You finished all three missions and got " + totalCorrect + " out of 24. Middle-school math is not going to surprise you.";
+      } else if(totalCorrect >= 15){
+        title.textContent = "All three missions done!";
+        message.textContent = "You got " + totalCorrect + " out of 24 on brand-new math. Redo a section or two and see how many more you can catch.";
+      } else {
+        title.textContent = "You finished — that counts!";
+        message.textContent = "This is math most kids don’t meet for another year, so " + totalCorrect + " out of 24 is a real start. Read the quick reviews again and take another run at it.";
+      }
+    } else if(totalAnswered > 0){
+      title.textContent = "Your finish line";
+      message.textContent = (24 - totalAnswered) + " questions to go. One star for every mission you complete — you have " + stars + " so far.";
+    } else {
+      title.textContent = "Your finish line";
+      message.textContent = "Answer all 24 questions and your final score will show up here. One star for every mission you complete!";
+    }
+  }
+
+  function answer(si, qi, oi){
+    if(state[si][qi] !== null) return;
+    state[si][qi] = oi;
+    paintAnswer(si, qi, oi);
+    updateScores();
+  }
+
+  function paintAnswer(si, qi, oi){
+    var question = SECTIONS[si].questions[qi];
+    var card = document.getElementById("q-" + si + "-" + qi);
+    var isCorrect = oi === question.answer;
+    card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+
+    card.querySelectorAll(".opt").forEach(function(btn){
+      var i = Number(btn.getAttribute("data-option"));
+      btn.disabled = true;
+      if(i === question.answer){
+        btn.classList.add("correct");
+        btn.querySelector(".mark").innerHTML = CHECK;
+      } else if(i === oi){
+        btn.classList.add("wrong");
+        btn.querySelector(".mark").innerHTML = CROSS;
+      } else {
+        btn.classList.add("dim");
+      }
+    });
+
+    var fb = document.getElementById("fb-" + si + "-" + qi);
+    var headline = isCorrect
+      ? PRAISE[(si * 3 + qi) % PRAISE.length]
+      : NUDGE[(si + qi) % NUDGE.length];
+    fb.className = "feedback show " + (isCorrect ? "good" : "try");
+    fb.innerHTML = '<span class="f-icon">' + (isCorrect ? CHECK : BULB) + '</span>'
+      + '<span><span class="f-title">' + headline + '</span> '
+      + '<span class="f-why">' + question.why + '</span></span>';
+  }
+
+  function resetQuestion(si, qi){
+    state[si][qi] = null;
+    var card = document.getElementById("q-" + si + "-" + qi);
+    card.classList.remove("is-correct", "is-wrong");
+    card.querySelectorAll(".opt").forEach(function(btn){
+      btn.disabled = false;
+      btn.classList.remove("correct", "wrong", "dim");
+      btn.querySelector(".mark").innerHTML = "";
+    });
+    var fb = document.getElementById("fb-" + si + "-" + qi);
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  }
+
+  main.addEventListener("click", function(event){
+    var opt = event.target.closest(".opt");
+    if(opt && !opt.disabled){
+      answer(Number(opt.getAttribute("data-section")),
+             Number(opt.getAttribute("data-question")),
+             Number(opt.getAttribute("data-option")));
+      return;
+    }
+    var redo = event.target.closest("[data-redo]");
+    if(redo){
+      var si = Number(redo.getAttribute("data-redo"));
+      SECTIONS[si].questions.forEach(function(_, qi){ resetQuestion(si, qi); });
+      updateScores();
+      document.getElementById(SECTIONS[si].id).scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  document.querySelectorAll("[data-level]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var next = Number(btn.getAttribute("data-level"));
+      if(next === levelIndex) return;
+      levelIndex = next;
+      SECTIONS = LEVELS[levelIndex].sections;
+      state = states[levelIndex];
+      renderLevel();
+    });
+  });
+
+  document.getElementById("try-again").addEventListener("click", function(){
+    SECTIONS.forEach(function(section, si){
+      section.questions.forEach(function(_, qi){ resetQuestion(si, qi); });
+    });
+    praiseCount = 0; nudgeCount = 0;
+    updateScores();
+    document.getElementById("section-1").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  renderLevel();
+})();
+</script>
+</body>
+</html>

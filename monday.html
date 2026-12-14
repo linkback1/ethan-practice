@@ -102,7 +102,7 @@
       .round-toggle button small { font-family:"Nunito",sans-serif; font-weight:800; font-size:13px; opacity:.85; margin-left:4px; }
       .round-toggle button[aria-pressed="true"] { background:#fff; color:#1b2c52; }
       .round-note { margin-top:10px; color:var(--navy-soft); font-weight:700; font-size:15px; }
-      @media (max-width:700px){ .round-toggle{width:100%} .round-toggle button{flex:1 1 0; padding:10px 10px} }
+      @media (max-width:700px){ .round-toggle{width:100%} .round-toggle button{flex:1 1 0; padding:10px 6px; font-size:16.5px; white-space:nowrap} .round-toggle button small{font-size:12px} }
       .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
       .tile {
         display: flex; flex-direction: column; gap: 2px;
@@ -361,9 +361,10 @@
         <p class="lede">Hey Ethan — <strong>32 practice questions</strong> for poetry, morphology, and math. Read the quick review, tap an answer, and you'll see right away how you did and why.</p>
         <div class="round-toggle" role="group" aria-label="Choose a practice round">
           <button type="button" data-round="1" aria-pressed="false">Round 1</button>
-          <button type="button" data-round="2" aria-pressed="true">Round 2 <small>new questions</small></button>
+          <button type="button" data-round="2" aria-pressed="false">Round 2</button>
+          <button type="button" data-round="3" aria-pressed="true">Round 3 <small>new</small></button>
         </div>
-        <p class="round-note" id="round-note">You're on Round 2 — all new questions. Each round keeps its own score.</p>
+        <p class="round-note" id="round-note">You're on Round 3 — all new questions. Each round keeps its own score.</p>
         <nav class="tiles" aria-label="Practice sections">
           <a class="tile c-poetry" href="#poetry">
             <span class="glyph" aria-hidden="true">&ldquo;&rdquo;</span>
@@ -399,7 +400,7 @@
       </p>
 
       <div class="scorebar" aria-label="Your score so far">
-        <span class="sb-label" id="sb-label">Round 2</span>
+        <span class="sb-label" id="sb-label">Round 3</span>
         <span class="sb-score"><span id="sb-correct">0</span> <span class="of">/ 32</span></span>
         <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="sb-track">
           <div class="fill" id="sb-fill"></div>
@@ -434,6 +435,7 @@
               <li><b>Theme</b> — the big message or lesson of the poem</li>
               <li><b>Free verse</b> — a poem with no rhyme and no regular rhythm</li>
               <li><b>Imagery</b> — words that help you see, hear, smell, taste, or feel something</li>
+              <li><b>Haiku</b> — a 3-line poem with 5, then 7, then 5 syllables</li>
             </ul>
             <p class="tip"><strong>Test tip:</strong> see <i>like</i> or <i>as</i> in a comparison? It's a simile. No <i>like</i> or <i>as</i>? It's a metaphor.</p>
           </div>
@@ -540,7 +542,7 @@
                 <h3>Metric chart</h3>
                 <table class="chart">
                   <tr><td>1 kilometer (km)</td><td>= 1,000 m</td></tr>
-                  <tr><td>1 meter (m)</td><td>= 100 cm</td></tr>
+                  <tr><td>1 meter (m)</td><td>= 100 cm = 1,000 mm</td></tr>
                   <tr><td>1 kilogram (kg)</td><td>= 1,000 g</td></tr>
                   <tr><td>1 liter (L)</td><td>= 1,000 mL</td></tr>
                 </table>
@@ -827,8 +829,116 @@
         }
       ];
 
-      var ROUNDS = { 1: ROUND1, 2: ROUND2 };
-      var currentRound = 2;
+      var ROUND3 = [
+        {
+          id: "poetry", section: "poetry", container: "q-poetry", start: 1,
+          questions: [
+            { quote: "“The flowers waved hello as we walked past the garden.”", prompt: "This is an example of…",
+              options: ["simile", "personification", "hyperbole", "alliteration"], answer: 1,
+              why: "Flowers are given a human action — waving hello." },
+            { prompt: "Which pair of words rhymes?",
+              options: ["boat / lake", "boat / float", "boat / ship", "boat / water"], answer: 1,
+              why: "Boat and float end with the same “oat” sound, so they rhyme." },
+            { prompt: "A haiku has 5, then 7, then 5 syllables. How many syllables in all?",
+              options: ["12", "15", "17", "20"], answer: 2,
+              why: "5 + 7 + 5 = 17 syllables in all." },
+            { quote: "“The snow was a soft white blanket over the yard.”", prompt: "This is a…",
+              options: ["simile", "metaphor", "alliteration", "stanza"], answer: 1,
+              why: "It says the snow IS a blanket, without using “like” or “as.”" },
+            { quote: "“Big brown bears bounced by the berry bush.”", prompt: "This is an example of…",
+              options: ["alliteration", "metaphor", "theme", "free verse"], answer: 0,
+              why: "The same beginning sound — B — repeats over and over." },
+            { prompt: "A poem has 12 lines separated into 3 groups of 4 lines. How many stanzas does it have?",
+              options: ["4", "3", "12", "1"], answer: 1,
+              why: "A stanza is one group of lines, and there are 3 groups — so 3 stanzas." },
+            { quote: "“Tick-tock went the clock, drip-drop went the faucet.”", prompt: "“Tick-tock” and “drip-drop” are examples of…",
+              options: ["simile", "personification", "onomatopoeia", "alliteration"], answer: 2,
+              why: "The words sound like the noises they describe — that’s onomatopoeia." },
+            { quote: "Morning light\nspills across my desk\nand the day begins quietly",
+              prompt: "This poem has no regular rhyme or rhythm pattern. It is…",
+              options: ["a haiku", "free verse", "a limerick", "a rhyming couplet"], answer: 1,
+              why: "Free verse is “free” from a regular rhyme or rhythm pattern." },
+            { quote: "“As busy as a bee”", prompt: "This is a…",
+              options: ["metaphor", "simile", "onomatopoeia", "stanza"], answer: 1,
+              why: "It compares using “as,” so it’s a simile." },
+            { prompt: "The theme of a poem is…",
+              options: ["its title", "the number of lines", "its main message or lesson", "the last word"], answer: 2,
+              why: "The theme is the big message or lesson the poem is really about." }
+          ]
+        },
+        {
+          id: "morphology", section: "morphology", container: "q-morphology", start: 1,
+          questions: [
+            { prompt: "In “unfair,” the prefix “un-” means…",
+              options: ["again", "not", "before", "full of"], answer: 1,
+              why: "Un- means not — unfair means not fair." },
+            { prompt: "Which word means “without a home”?",
+              options: ["homeless", "hopeful", "homework", "homemade"], answer: 0,
+              why: "The suffix -less means without, so homeless means without a home." },
+            { prompt: "The root “port” means carry. Something “portable” is…",
+              options: ["able to be carried", "able to be written", "easy to say", "easy to see"], answer: 0,
+              why: "Port means carry, so portable means able to be carried." },
+            { prompt: "To “preheat” an oven means to heat it…",
+              options: ["again", "before cooking", "wrongly", "without turning it on"], answer: 1,
+              why: "Pre- means before, so preheat means heat it before cooking." },
+            { prompt: "In “painter,” the suffix “-er” means…",
+              options: ["without", "more", "person who", "before"], answer: 2,
+              why: "-er means a person who — a painter is a person who paints." },
+            { prompt: "The root “dict” means say. To “dictate” is to…",
+              options: ["carry something heavy", "say words aloud for someone to write", "build a wall", "hear a sound"], answer: 1,
+              why: "Dict means say, so dictate means say words aloud." },
+            { prompt: "In “misspell,” the prefix “mis-” means…",
+              options: ["again", "not", "wrongly", "before"], answer: 2,
+              why: "Mis- means wrongly — misspell means spell wrongly." },
+            { prompt: "Which word means “full of joy”?",
+              options: ["joyless", "joyful", "enjoy", "joyride"], answer: 1,
+              why: "The suffix -ful means full of, so joyful means full of joy." },
+            { prompt: "The root “scrib / script” means write. A “script” is…",
+              options: ["the written words actors say", "something you carry", "a loud sound", "a tool for cutting"], answer: 0,
+              why: "Script comes from the root meaning write — it’s the written words." },
+            { prompt: "To “reheat” food means to heat it…",
+              options: ["before", "wrongly", "again", "without"], answer: 2,
+              why: "Re- means again, so reheat means heat it again." }
+          ]
+        },
+        {
+          id: "powers", section: "math", container: "q-powers", start: 1,
+          questions: [
+            { prompt: "10⁵ (10 to the power of 5) =", options: ["50", "10,000", "100,000", "1,000,000"], answer: 2,
+              why: "The little 5 tells you there are 5 zeros: 10⁵ = 100,000." },
+            { prompt: "4.5 × 100 =", options: ["45", "450", "4,500", "0.45"], answer: 1,
+              why: "Multiplying by 100 moves the decimal point 2 places right: 4.5 → 450." },
+            { prompt: "670 ÷ 10 =", options: ["6.7", "67", "6,700", "670"], answer: 1,
+              why: "Dividing by 10 moves the decimal point 1 place left: 670 → 67." },
+            { prompt: "0.08 × 1,000 =", options: ["0.8", "8", "80", "800"], answer: 2,
+              why: "Multiplying by 1,000 moves the decimal point 3 places right: 0.08 → 80." },
+            { prompt: "10² × 10² =", options: ["100", "1,000", "10,000", "20"], answer: 2,
+              why: "10² is 100, and 100 × 100 = 10,000." },
+            { prompt: "3,200 ÷ 100 =", options: ["320", "32", "3.2", "320,000"], answer: 1,
+              why: "Dividing by 100 moves the decimal point 2 places left: 3,200 → 32." }
+          ]
+        },
+        {
+          id: "metric", section: "math", container: "q-metric", start: 7,
+          questions: [
+            { prompt: "5 km = ___ m", options: ["50", "500", "5,000", "50,000"], answer: 2,
+              why: "1 km = 1,000 m. Bigger unit to smaller, so multiply: 5 × 1,000 = 5,000 m." },
+            { prompt: "375 cm = ___ m", options: ["37.5", "3.75", "0.375", "3,750"], answer: 1,
+              why: "1 m = 100 cm. Smaller unit to bigger, so divide: 375 ÷ 100 = 3.75 m." },
+            { prompt: "3 L = ___ mL", options: ["30", "300", "3,000", "0.003"], answer: 2,
+              why: "1 L = 1,000 mL. Bigger unit to smaller, so multiply: 3 × 1,000 = 3,000 mL." },
+            { prompt: "2,800 g = ___ kg", options: ["28", "2.8", "280", "0.28"], answer: 1,
+              why: "1 kg = 1,000 g. Smaller unit to bigger, so divide: 2,800 ÷ 1,000 = 2.8 kg." },
+            { prompt: "Which is the longest?", options: ["2 m", "150 cm", "0.003 km", "900 mm"], answer: 2,
+              why: "0.003 km = 3 m — longer than 2 m, 150 cm (1.5 m), and 900 mm (0.9 m)." },
+            { prompt: "7.2 m = ___ cm", options: ["72", "720", "7,200", "0.72"], answer: 1,
+              why: "1 m = 100 cm. Bigger unit to smaller, so multiply: 7.2 × 100 = 720 cm." }
+          ]
+        }
+      ];
+
+      var ROUNDS = { 1: ROUND1, 2: ROUND2, 3: ROUND3 };
+      var currentRound = 3;
       function groups() { return ROUNDS[currentRound]; }
 
       var SECTIONS = {
@@ -837,7 +947,7 @@
         math: { name: "Math", total: 12 }
       };
       var TOTAL = 32;
-      var answersByRound = { 1: {}, 2: {} };
+      var answersByRound = { 1: {}, 2: {}, 3: {} };
       var answers = answersByRound[currentRound]; // question key -> { section, correct, chosen }
 
       var CHEERS = ["Nice work!", "You got it!", "Exactly right!", "Boom — correct!", "That’s the one!", "Sharp thinking!"];
@@ -1009,8 +1119,9 @@
           document.querySelectorAll("[data-round]").forEach(function (b) {
             b.setAttribute("aria-pressed", Number(b.getAttribute("data-round")) === currentRound ? "true" : "false");
           });
-          document.getElementById("round-note").textContent = currentRound === 2
-            ? "You\u2019re on Round 2 \u2014 all new questions. Each round keeps its own score."
+          document.getElementById("round-note").textContent =
+            currentRound === 3 ? "You\u2019re on Round 3 \u2014 all new questions. Each round keeps its own score."
+            : currentRound === 2 ? "You\u2019re on Round 2. Each round keeps its own score."
             : "You\u2019re on Round 1 \u2014 the first set. Each round keeps its own score.";
           groups().forEach(renderGroup);
           updateScores();

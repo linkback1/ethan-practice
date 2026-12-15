@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ethan's Calculus Sneak Peek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#e9f0ff; --grid:rgba(43,92,190,.10); --paper:#ffffff; --paper2:#f4f8ff;
+    --ink:#14213d; --muted:#51607f; --line:#cbd8f2;
+    --navy:#15265c; --navy2:#0e1a45; --yellow:#ffc531; --yellow-ink:#3d2c00;
+    --teal:#009b8f; --teal-soft:#d9f4f0; --coral:#e94f3d; --coral-soft:#ffe3de;
+    --purple:#6c4ce0; --purple-soft:#e8e1ff; --blue:#246bdb; --blue-soft:#dfeaff;
+    --good:#087f5b; --good-bg:#d8f5e8; --bad:#c92a2a; --bad-bg:#ffe0dd;
+    --shadow:0 10px 28px rgba(21,38,92,.12);
+    --radius:24px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0c1428; --grid:rgba(130,170,255,.08); --paper:#16223e; --paper2:#111b33;
+      --ink:#f0f4ff; --muted:#b3c0dc; --line:#2d3d63;
+      --navy:#1b2f6e; --navy2:#101d4a; --yellow:#ffc531; --yellow-ink:#332500;
+      --teal:#2ed3c6; --teal-soft:#123a3d; --coral:#ff7a68; --coral-soft:#42242a;
+      --purple:#aa94ff; --purple-soft:#2a2452; --blue:#6ea8ff; --blue-soft:#1a2c55;
+      --good:#51dcab; --good-bg:#123a30; --bad:#ff9185; --bad-bg:#46232a;
+      --shadow:0 10px 28px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      var(--bg);
+    background-size:28px 28px;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:1000px;margin:0 auto;padding:18px 16px 56px}
+  h1,h2,h3{font-family:"Baloo 2","Nunito",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .math{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:30px;color:#fff;
+    background:linear-gradient(145deg,var(--navy) 0%,var(--navy2) 78%);
+    padding:38px 36px 32px;box-shadow:var(--shadow);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+    background-size:34px 34px;pointer-events:none;
+  }
+  .hero-curve{position:absolute;right:-10px;bottom:-6px;width:min(480px,72%);opacity:.95;pointer-events:none}
+  .hero-inner{position:relative;max-width:620px}
+  .psst{
+    display:inline-block;background:var(--yellow);color:var(--yellow-ink);
+    font-weight:900;font-size:.92rem;padding:6px 14px;border-radius:999px;transform:rotate(-1.5deg);
+  }
+  .hero h1{font-size:clamp(2.35rem,7vw,4.2rem);font-weight:800;margin:18px 0 14px}
+  .hero h1 .hl{color:var(--yellow)}
+  .hero .lede{font-size:clamp(1.05rem,2.6vw,1.22rem);font-weight:700;color:#dbe6ff;max-width:34rem}
+  .symbols{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative}
+  .sym{
+    background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);
+    border-radius:16px;padding:10px 15px;min-width:0;
+  }
+  .sym b{display:block;font-family:Georgia,serif;font-style:italic;font-size:1.45rem;line-height:1.1;color:var(--yellow)}
+  .sym span{font-size:.84rem;font-weight:800;color:#cddbfc}
+
+  /* ---------- score bar ---------- */
+  .scorebar{
+    position:sticky;top:10px;z-index:20;margin:16px 0 8px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:var(--paper);border:2px solid var(--line);border-radius:18px;
+    padding:10px 16px;box-shadow:var(--shadow);
+  }
+  .scorebar .label{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.05rem;white-space:nowrap}
+  .stars{display:flex;gap:2px;flex-wrap:wrap;font-size:1.15rem;line-height:1;color:var(--line)}
+  .stars .on{color:var(--yellow);text-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .scorebar .count{margin-left:auto;font-weight:900;color:var(--muted);white-space:nowrap}
+  .track{flex-basis:100%;height:10px;border-radius:99px;background:var(--paper2);border:1.5px solid var(--line);overflow:hidden}
+  .fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--yellow));border-radius:99px;transition:width .35s ease}
+
+  /* ---------- sections ---------- */
+  section{margin-top:38px}
+  .sec-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+  .num{
+    flex:0 0 auto;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+    font-family:"Baloo 2",sans-serif;font-size:1.7rem;font-weight:800;color:#fff;transform:rotate(-3deg);
+  }
+  .s1 .num{background:var(--coral)} .s2 .num{background:var(--teal);color:#042e2a} .s3 .num{background:var(--purple);color:#fff}
+  @media (prefers-color-scheme:dark){.s1 .num{color:#3a0f09}.s3 .num{color:#1d1447}}
+  .sec-head h2{font-size:clamp(1.7rem,5vw,2.35rem);font-weight:800}
+  .sec-head .big-sym{font-family:Georgia,serif;font-style:italic}
+  .s1 .big-sym{color:var(--coral)} .s2 .big-sym{color:var(--teal)} .s3 .big-sym{color:var(--purple)}
+  .review{margin-top:7px;font-size:1.06rem;font-weight:700;color:var(--muted);max-width:44rem}
+  .review strong{color:var(--ink)}
+
+  .demo{
+    background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 20px 18px;margin-bottom:18px;
+  }
+  .demo-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .demo h3{font-size:1.3rem;font-weight:800}
+  .tryit{font-weight:900;font-size:.85rem;padding:4px 12px;border-radius:999px}
+  .s1 .tryit{background:var(--coral-soft);color:var(--coral)}
+  .s2 .tryit{background:var(--teal-soft);color:var(--teal)}
+  .s3 .tryit{background:var(--purple-soft);color:var(--purple)}
+  .demo svg{display:block;width:100%;height:auto}
+  .axis{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+  .gridline{stroke:var(--line);stroke-width:1.5}
+  .svg-label{fill:var(--muted);font-family:"Nunito",sans-serif;font-weight:900;font-size:22px}
+  .svg-math{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:30px}
+  .readout{
+    margin-top:10px;background:var(--paper2);border:2px dashed var(--line);border-radius:16px;
+    padding:13px 16px;font-weight:800;font-size:1.02rem;
+  }
+  .readout .math{font-size:1.12em}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .controls label{font-weight:900}
+  input[type=range]{flex:1 1 220px;accent-color:var(--coral);height:44px;cursor:pointer}
+  .pill{
+    font:inherit;font-weight:900;cursor:pointer;border-radius:999px;padding:10px 18px;min-height:48px;
+    border:2.5px solid var(--line);background:var(--paper);color:var(--ink);
+  }
+  .pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#042e2a}
+  .pill.go{background:var(--purple);border-color:var(--purple);color:#fff}
+  @media (prefers-color-scheme:dark){.pill.go{color:#1d1447}}
+  .pill:active{transform:translateY(1px)}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+  /* ---------- questions ---------- */
+  .qs{display:grid;gap:14px}
+  .q{background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .q .qnum{font-weight:900;font-size:.85rem;color:var(--muted);letter-spacing:.04em}
+  .q h3{font-family:"Nunito",sans-serif;font-size:1.16rem;font-weight:900;line-height:1.35;margin:5px 0 15px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice{
+    font:inherit;text-align:left;cursor:pointer;display:flex;gap:11px;align-items:center;
+    min-height:58px;padding:12px 15px;border-radius:16px;
+    border:2.5px solid var(--line);background:var(--paper2);color:var(--ink);
+    font-weight:800;font-size:1rem;line-height:1.3;transition:border-color .15s,background .15s;
+  }
+  .choice:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+  .choice .letter{
+    flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:var(--paper);border:2px solid var(--line);font-weight:900;font-size:.92rem;
+  }
+  .choice:disabled{cursor:default;opacity:.62}
+  .choice.correct{opacity:1;background:var(--good-bg);border-color:var(--good)}
+  .choice.correct .letter{background:var(--good);border-color:var(--good);color:#fff}
+  .choice.wrong{opacity:1;background:var(--bad-bg);border-color:var(--bad)}
+  .choice.wrong .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+  .feedback{display:none;margin-top:14px;border-radius:14px;padding:12px 15px;font-weight:800}
+  .feedback.show{display:block}
+  .feedback.good{background:var(--good-bg);color:var(--ink)}
+  .feedback.bad{background:var(--bad-bg);color:var(--ink)}
+  .feedback b{font-family:"Baloo 2",sans-serif;font-size:1.08rem}
+
+  /* ---------- finish ---------- */
+  .finish{
+    margin-top:42px;text-align:center;border-radius:30px;padding:36px 26px 32px;color:#fff;
+    background:linear-gradient(145deg,var(--navy),var(--navy2));box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .finish::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+    background-size:34px 34px;
+  }
+  .finish>*{position:relative}
+  .finish .big-stars{font-size:1.6rem;letter-spacing:4px;color:rgba(255,255,255,.28);line-height:1.2;word-break:break-all}
+  .finish .big-stars .on{color:var(--yellow)}
+  .finish h2{font-size:clamp(1.8rem,5.5vw,2.5rem);font-weight:800;margin:12px 0 10px}
+  .finish .note{font-size:1.12rem;font-weight:700;color:#dbe6ff;max-width:36rem;margin:0 auto}
+  .finish .result{font-weight:900;color:var(--yellow);margin-top:14px;font-size:1.05rem}
+  .again{
+    margin-top:22px;font:inherit;font-family:"Baloo 2",sans-serif;font-size:1.15rem;font-weight:800;cursor:pointer;
+    background:var(--yellow);color:var(--yellow-ink);border:none;border-radius:999px;
+    padding:13px 34px;min-height:56px;box-shadow:0 5px 0 rgba(0,0,0,.3);
+  }
+  .again:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+
+  @media (max-width:640px){
+    main{padding:12px 12px 48px}
+    .hero{padding:28px 20px 24px;border-radius:24px}
+    .hero-curve{width:88%;opacity:.55}
+    .sym{flex:1 1 40%}
+    .choices{grid-template-columns:1fr}
+    .q,.demo{padding:17px 15px}
+    .num{width:48px;height:48px;font-size:1.4rem;border-radius:15px}
+    .sec-head{gap:12px}
+    .scorebar{top:6px;padding:9px 13px;gap:8px}
+    .stars{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <svg class="hero-curve" viewBox="0 0 480 300" aria-hidden="true">
+      <path d="M10 292 C 170 288, 300 262, 380 170 C 425 118, 452 62, 470 8" fill="none" stroke="#ffc531" stroke-width="7" stroke-linecap="round"/>
+      <line x1="300" y1="286" x2="442" y2="128" stroke="#2ed3c6" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="380" cy="170" r="13" fill="#fff" stroke="#15265c" stroke-width="5"/>
+    </svg>
+    <div class="hero-inner">
+      <span class="psst">Psst, Ethan — want a sneak peek?</span>
+      <h1>Calculus is the <span class="hl">secret superpower</span> math.</h1>
+      <p class="lede">Regular math is great at straight lines and still pictures. Calculus handles things that <em>move</em> and <em>curve</em> — speeding cars, flying rockets, wavy shapes. It only has three big ideas, and you can get all three today.</p>
+      <div class="symbols">
+        <div class="sym"><b>d/dx</b><span>how fast right now?</span></div>
+        <div class="sym"><b>∫</b><span>add up tiny pieces</span></div>
+        <div class="sym"><b>lim</b><span>closer and closer…</span></div>
+        <div class="sym"><b>∞</b><span>forever!</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="scorebar" aria-live="polite">
+    <span class="label">Your stars</span>
+    <span class="stars" id="stars" aria-hidden="true"></span>
+    <span class="count" id="count">0 of 12 answered</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <!-- ============ 1 · DERIVATIVES ============ -->
+  <section class="s1" id="derivatives">
+    <div class="sec-head">
+      <div class="num">1</div>
+      <div>
+        <h2>Derivatives <span class="big-sym">d/dx</span><br>How fast is it changing?</h2>
+        <p class="review">A <strong>derivative</strong> tells how fast something changes at one exact moment — like a speedometer. On a graph it's the <strong>slope</strong> of the hill right where you're standing: slope = <strong>rise ÷ run</strong>. Steeper hill, bigger slope.</p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top"><h3>Climb the curve</h3><span class="tryit">DRAG THE SLIDER</span></div>
+      <svg id="derivSvg" viewBox="0 0 640 350" role="img" aria-label="The curve y equals x squared, with a dot and a straight slope line touching it. Moving the slider moves the dot up the hill and the line gets steeper.">
+        <g id="derivGrid"></g>
+        <line class="axis" x1="70" y1="30" x2="70" y2="300"/>
+        <line class="axis" x1="70" y1="300" x2="600" y2="300"/>
+        <path id="derivCurve" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/>
+        <line id="tangent" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/>
+        <circle id="derivDot" r="13" fill="var(--yellow)" stroke="var(--ink)" stroke-width="4"/>
+        <text class="svg-math" x="452" y="72" fill="var(--blue)">y = x²</text>
+        <text class="svg-label" x="58" y="332">0</text>
+        <text class="svg-label" x="558" y="332">3</text>
+      </svg>
+      <p class="readout" id="derivReadout" aria-live="polite"></p>
+      <div class="controls">
+        <label for="derivSlider">Move the dot:</label>
+        <input type="range" id="derivSlider" min="0.3" max="2.7" step="0.1" value="1.5">
+      </div>
+    </div>
+
+    <div class="qs" id="qs1"></div>
+  </section>
+
+  <!-- ============ 2 · INTEGRALS ============ -->
+  <section class="s2" id="integrals">
+    <div class="sec-head">
+      <div class="num">2</div>
+      <div>
+        <h2>Integrals <span class="big-sym">∫</span><br>Adding up tiny pieces</h2>
+        <p class="review">An <strong>integral</strong> — that tall squiggle <span class="math">∫</span> — adds up many tiny pieces, like finding the area under a curve by counting squares. Bonus trick: the area under a speed graph tells you the <strong>distance traveled</strong>.</p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top"><h3>Fill the curve with pieces</h3><span class="tryit">TAP A BUTTON</span></div>
+      <svg id="intSvg" viewBox="0 0 640 350" role="img" aria-label="The same curve with rectangles packed underneath it. Choosing more pieces makes the rectangles thinner and the fit better.">
+        <g id="intGrid"></g>
+        <g id="rects"></g>
+        <line class="axis" x1="70" y1="30" x2="70" y2="300"/>
+        <line class="axis" x1="70" y1="300" x2="600" y2="300"/>
+        <path id="intCurve" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/>
+        <text class="svg-math" x="120" y="76" fill="var(--teal)">∫ x²</text>
+        <text class="svg-label" x="58" y="332">0</text>
+        <text class="svg-label" x="558" y="332">3</text>
+      </svg>
+      <p class="readout" id="intReadout" aria-live="polite"></p>
+      <div class="controls" id="intControls">
+        <button type="button" class="pill" data-n="6" aria-pressed="true">6 big pieces</button>
+        <button type="button" class="pill" data-n="12" aria-pressed="false">12 pieces</button>
+        <button type="button" class="pill" data-n="30" aria-pressed="false">30 tiny pieces</button>
+      </div>
+    </div>
+
+    <div class="qs" id="qs2"></div>
+  </section>
+
+  <!-- ============ 3 · LIMITS ============ -->
+  <section class="s3" id="limits">
+    <div class="sec-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Limits <span class="big-sym">lim</span> &amp; <span class="big-sym">∞</span><br>Closer and closer…</h2>
+        <p class="review">A <strong>limit</strong> asks: what value are you getting closer and closer to? And <span class="math">∞</span> means <strong>infinity</strong> — it goes on forever, so you can keep getting closer forever too.</p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top"><h3>The halfway-to-the-wall walk</h3><span class="tryit">KEEP TAPPING</span></div>
+      <svg id="limSvg" viewBox="0 0 640 230" role="img" aria-label="A number line from 0 to a wall at 1. Each half-step lands halfway between where you are and the wall, getting closer but never touching.">
+        <rect x="566" y="28" width="34" height="140" rx="6" fill="var(--purple)"/>
+        <g stroke="rgba(255,255,255,.55)" stroke-width="4">
+          <line x1="566" y1="63" x2="600" y2="63"/><line x1="566" y1="98" x2="600" y2="98"/><line x1="566" y1="133" x2="600" y2="133"/>
+        </g>
+        <text class="svg-label" x="536" y="20">wall</text>
+        <line class="axis" x1="50" y1="168" x2="566" y2="168"/>
+        <g id="limTicks"></g>
+        <g id="limDots"></g>
+        <text class="svg-label" x="40" y="212">0</text>
+        <text class="svg-label" x="556" y="212">1</text>
+      </svg>
+      <p class="readout" id="limReadout" aria-live="polite"></p>
+      <div class="controls">
+        <button type="button" class="pill go" id="halfStep">Take a half-step →</button>
+        <button type="button" class="pill" id="limReset">Start over</button>
+      </div>
+    </div>
+
+    <div class="qs" id="qs3"></div>
+  </section>
+
+  <footer class="finish">
+    <div class="big-stars" id="bigStars" aria-hidden="true"></div>
+    <h2>You just did calculus.</h2>
+    <p class="note">That's real calculus, Ethan — speed, area, and getting closer. You'll learn the grown-up version in high school!</p>
+    <p class="result" id="result">Answer all 12 questions to collect your stars.</p>
+    <button type="button" class="again" id="tryAgain">Try Again</button>
+  </footer>
+
+</main>
+<script>
+(function(){
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  /* ===== shared graph: y = x^2, x from 0 to 3 ===== */
+  var X0 = 70, X1 = 570, Y0 = 300, YTOP = 60; /* y=9 sits at YTOP */
+  function sx(x){ return X0 + (x / 3) * (X1 - X0); }
+  function sy(y){ return Y0 - (y / 9) * (Y0 - YTOP); }
+
+  function curvePath(){
+    var d = "";
+    for (var i = 0; i <= 60; i++){
+      var x = 3 * i / 60;
+      d += (i === 0 ? "M" : "L") + sx(x).toFixed(1) + " " + sy(x * x).toFixed(1) + " ";
+    }
+    return d;
+  }
+  function addGrid(g){
+    [1,2,3].forEach(function(x){
+      g.appendChild(el("line",{x1:sx(x),y1:40,x2:sx(x),y2:Y0,"class":"gridline"}));
+    });
+    [3,6,9].forEach(function(y){
+      g.appendChild(el("line",{x1:X0,y1:sy(y),x2:590,y2:sy(y),"class":"gridline"}));
+    });
+  }
+  document.getElementById("derivCurve").setAttribute("d", curvePath());
+  document.getElementById("intCurve").setAttribute("d", curvePath());
+  addGrid(document.getElementById("derivGrid"));
+  addGrid(document.getElementById("intGrid"));
+
+  /* ===== 1 · derivative slider ===== */
+  var slider = document.getElementById("derivSlider"),
+      dot = document.getElementById("derivDot"),
+      tangent = document.getElementById("tangent"),
+      dOut = document.getElementById("derivReadout");
+
+  function drawDerivative(){
+    var x = parseFloat(slider.value);
+    var cx = sx(x), cy = sy(x * x);
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", cy);
+    /* tangent: math slope 2x, converted into screen pixels */
+    var pxPerX = (X1 - X0) / 3, pxPerY = (Y0 - YTOP) / 9;
+    var run = 0.62; /* math units each way */
+    tangent.setAttribute("x1", cx - run * pxPerX);
+    tangent.setAttribute("y1", cy + 2 * x * run * pxPerY);
+    tangent.setAttribute("x2", cx + run * pxPerX);
+    tangent.setAttribute("y2", cy - 2 * x * run * pxPerY);
+    var speed = (2 * x).toFixed(1).replace(/\.0$/, "");
+    var word = x < 1 ? "a gentle climb." : (x < 2 ? "getting steeper." : "whoa, steep!");
+    dOut.innerHTML = "At <span class='math'>x = " + x.toFixed(1) + "</span>, the red slope line climbs <strong>" +
+      speed + " up for every 1 across</strong> — " + word +
+      " Calculus writes that as <span class='math'>d/dx (x²) = 2x = " + speed + "</span>.";
+  }
+  slider.addEventListener("input", drawDerivative);
+  drawDerivative();
+
+  /* ===== 2 · integral rectangles ===== */
+  var rects = document.getElementById("rects"),
+      iOut = document.getElementById("intReadout");
+
+  function drawIntegral(n){
+    while (rects.firstChild) rects.removeChild(rects.firstChild);
+    var w = 3 / n, area = 0;
+    for (var i = 0; i < n; i++){
+      var mid = (i + 0.5) * w, h = mid * mid;
+      area += h * w;
+      rects.appendChild(el("rect",{
+        x:(sx(i * w) + 1.5).toFixed(1), y:sy(h).toFixed(1),
+        width:Math.max(2, sx(w) - sx(0) - 3).toFixed(1),
+        height:(Y0 - sy(h)).toFixed(1), rx:4,
+        fill:"var(--yellow)", stroke:"var(--teal)", "stroke-width":2.5, opacity:.92
+      }));
+    }
+    iOut.innerHTML = "Adding up <strong>" + n + " pieces</strong> gives an area of about <strong>" +
+      area.toFixed(2) + "</strong>. The exact answer is <strong>9</strong> — calculus uses " +
+      "<span class='math'>∞</span> teeny-tiny pieces to hit it perfectly.";
+  }
+  var intBtns = document.querySelectorAll("#intControls .pill");
+  intBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      intBtns.forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      drawIntegral(parseInt(b.getAttribute("data-n"), 10));
+    });
+  });
+  drawIntegral(6);
+
+  /* ===== 3 · limit half-steps ===== */
+  var limDots = document.getElementById("limDots"),
+      limTicks = document.getElementById("limTicks"),
+      lOut = document.getElementById("limReadout"),
+      LX0 = 50, LX1 = 566, steps = 0;
+  function lx(v){ return LX0 + v * (LX1 - LX0); }
+  [0, .25, .5, .75, 1].forEach(function(v){
+    limTicks.appendChild(el("line",{x1:lx(v),y1:158,x2:lx(v),y2:178,"class":"axis"}));
+  });
+  var frac = ["1","1/2","1/4","1/8","1/16","1/32","1/64","1/128","1/256","1/512","1/1024"];
+  function drawLimit(){
+    while (limDots.firstChild) limDots.removeChild(limDots.firstChild);
+    for (var i = 0; i <= steps; i++){
+      var pos = 1 - Math.pow(0.5, i);
+      var last = i === steps;
+      limDots.appendChild(el("circle",{
+        cx:lx(pos).toFixed(1), cy:168, r:last ? 14 : 9,
+        fill:last ? "var(--yellow)" : "var(--purple)",
+        stroke:"var(--ink)", "stroke-width":last ? 4 : 2.5, opacity:last ? 1 : .75
+      }));
+      if (i > 0 && i <= 4){
+        var t = el("text",{x:lx(pos).toFixed(1), y:128, "text-anchor":"middle", "class":"svg-label"});
+        t.textContent = ["","1/2","3/4","7/8","15/16"][i];
+        limDots.appendChild(t);
+      }
+    }
+    if (steps === 0){
+      lOut.innerHTML = "You're at <strong>0</strong>, and the wall is at <strong>1</strong>. Every step takes you <strong>halfway</strong> there. Will you ever touch it?";
+    } else {
+      var left = frac[Math.min(steps, frac.length - 1)];
+      lOut.innerHTML = "Step " + steps + ": only <strong>" + left + "</strong> of the way left" +
+        (steps >= 6 ? " — so close you can barely see the gap!" : ".") +
+        " The limit is <strong>1</strong>: <span class='math'>lim = 1</span>, even though you never quite touch the wall.";
+    }
+  }
+  document.getElementById("halfStep").addEventListener("click", function(){
+    if (steps < 10) steps++;
+    drawLimit();
+  });
+  document.getElementById("limReset").addEventListener("click", function(){ steps = 0; drawLimit(); });
+  drawLimit();
+
+  /* ===== questions ===== */
+  var SECTIONS = [
+    { box:"qs1", name:"Derivatives", qs:[
+      { q:"A car's speedometer shows…",
+        c:["how far it went all day","how fast it is going right now","how much gas is left","the time"], a:1,
+        why:"A derivative is like a speedometer — how fast something is changing at one exact moment." },
+      { q:"Which hill has the biggest slope?",
+        c:["a flat road","a gentle hill","a steep hill","a parking lot"], a:2,
+        why:"Steeper means the height changes faster, so the slope is bigger." },
+      { q:"A line rises 6 and runs 3. Its slope is rise ÷ run =",
+        c:["2","3","9","18"], a:0,
+        why:"6 ÷ 3 = 2, so the line climbs 2 up for every 1 across." },
+      { q:"On a graph, a line going downhill as you move right has a…",
+        c:["positive slope","negative slope","no slope","round slope"], a:1,
+        why:"Going down as you move right means the change is negative, so the slope is negative." }
+    ]},
+    { box:"qs2", name:"Integrals", qs:[
+      { q:"The symbol ∫ means…",
+        c:["divide","add up lots of tiny pieces","multiply by zero","square root"], a:1,
+        why:"That tall squiggle ∫ is calculus code for “add up lots of tiny pieces.”" },
+      { q:"To estimate the area under a curve, you can…",
+        c:["count the squares under it","measure its color","fold the paper","count its endpoints"], a:0,
+        why:"Counting the squares under a curve gets you close — smaller squares get you closer." },
+      { q:"A car goes a steady 10 miles per hour for 3 hours. The area under its speed graph (10 × 3) tells you…",
+        c:["its color","it went 30 miles","it used 30 gallons","nothing"], a:1,
+        why:"10 × 3 = 30 — the area under a speed graph is the distance traveled." },
+      { q:"Calculus can find the exact area of a shape with…",
+        c:["only straight sides","curved sides","no sides","only square corners"], a:1,
+        why:"Curved sides are exactly what integrals were invented for." }
+    ]},
+    { box:"qs3", name:"Limits & Infinity", qs:[
+      { q:"The numbers 1/2, 1/4, 1/8, 1/16… get closer and closer to…",
+        c:["1","0","100","1/2"], a:1,
+        why:"Each number is half the one before, so they squeeze closer and closer to 0." },
+      { q:"The symbol ∞ means…",
+        c:["eight","infinity, goes on forever","zero","a bowtie"], a:1,
+        why:"∞ is infinity — bigger than any number you can name, going on forever." },
+      { q:"You walk halfway to a wall, then half of what's left, then half again. You get…",
+        c:["farther away","closer and closer to the wall","past the wall","stuck at the start"], a:1,
+        why:"Every half-step closes half the gap, so the wall is your limit." },
+      { q:"In calculus, “lim” is short for…",
+        c:["lemon","limit","line","little"], a:1,
+        why:"lim is short for limit — the value you're getting closer and closer to." }
+    ]}
+  ];
+
+  var TOTAL = 12, answered = 0, correct = 0;
+  var starsBox = document.getElementById("stars"),
+      bigStars = document.getElementById("bigStars"),
+      countBox = document.getElementById("count"),
+      fill = document.getElementById("fill"),
+      result = document.getElementById("result");
+
+  function paintStars(box){
+    box.innerHTML = "";
+    for (var i = 0; i < TOTAL; i++){
+      var s = document.createElement("span");
+      s.textContent = "★";
+      if (i < correct) s.className = "on";
+      box.appendChild(s);
+    }
+  }
+  function updateScore(){
+    paintStars(starsBox); paintStars(bigStars);
+    countBox.textContent = correct + " stars · " + answered + " of " + TOTAL + " answered";
+    fill.style.width = (answered / TOTAL * 100) + "%";
+    if (answered === TOTAL){
+      result.textContent = correct === TOTAL
+        ? "Perfect score — all 12 stars! High school calculus doesn't stand a chance."
+        : "You earned " + correct + " of 12 stars. Not bad for math from the future!";
+    } else if (answered > 0){
+      result.textContent = (TOTAL - answered) + " question" + (TOTAL - answered === 1 ? "" : "s") + " to go — keep collecting stars.";
+    } else {
+      result.textContent = "Answer all 12 questions to collect your stars.";
+    }
+  }
+
+  function buildQuestions(){
+    SECTIONS.forEach(function(sec, si){
+      var box = document.getElementById(sec.box);
+      box.innerHTML = "";
+      sec.qs.forEach(function(item, qi){
+        var card = document.createElement("article");
+        card.className = "q";
+        var num = document.createElement("p");
+        num.className = "qnum";
+        num.textContent = sec.name.toUpperCase() + " · QUESTION " + (qi + 1) + " OF 4";
+        var h = document.createElement("h3");
+        h.textContent = item.q;
+        var choices = document.createElement("div");
+        choices.className = "choices";
+        var fb = document.createElement("p");
+        fb.className = "feedback";
+        fb.setAttribute("aria-live","polite");
+
+        item.c.forEach(function(text, ci){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice";
+          var letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = "ABCD"[ci];
+          var label = document.createElement("span");
+          label.textContent = text;
+          b.appendChild(letter); b.appendChild(label);
+          b.addEventListener("click", function(){
+            var buttons = choices.querySelectorAll(".choice");
+            buttons.forEach(function(o){ o.disabled = true; });
+            buttons[item.a].classList.add("correct");
+            answered++;
+            if (ci === item.a){
+              correct++;
+              fb.className = "feedback show good";
+              fb.innerHTML = "<b>Yes! ★</b> ";
+            } else {
+              b.classList.add("wrong");
+              fb.className = "feedback show bad";
+              fb.innerHTML = "<b>Good try!</b> The answer is <strong>" + "ABCD"[item.a] + "</strong>. ";
+            }
+            fb.appendChild(document.createTextNode(item.why));
+            updateScore();
+          });
+          choices.appendChild(b);
+        });
+
+        card.appendChild(num); card.appendChild(h);
+        card.appendChild(choices); card.appendChild(fb);
+        box.appendChild(card);
+      });
+    });
+  }
+
+  buildQuestions();
+  updateScore();
+
+  document.getElementById("tryAgain").addEventListener("click", function(){
+    answered = 0; correct = 0;
+    buildQuestions();
+    updateScore();
+    slider.value = "1.5"; drawDerivative();
+    steps = 0; drawLimit();
+    intBtns.forEach(function(o,i){ o.setAttribute("aria-pressed", i === 0 ? "true" : "false"); });
+    drawIntegral(6);
+    document.getElementById("derivatives").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+</script>
+</body>
+</html>
